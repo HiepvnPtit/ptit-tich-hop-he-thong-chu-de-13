@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Sinh ra khi chạy (tạo lại bằng lệnh trong README)
+*.db
+keys/
+output/
+# Khi nộp bài: git add -f output/run_report.csv output/experiments.md
+
+# Editor / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx

@@ -1,0 +1,45 @@
+# Chủ đề 13 – Tích hợp Academic và Finance bằng XML, XSD, XSLT
+
+Repo của nhóm 3 người. **Repo hiện chỉ có hướng dẫn, đặc tả và phân công; chưa có mã.**
+Mỗi thành viên tự viết phần mình phụ trách theo `docs/huong-dan/`, qua nhánh riêng và pull request.
+
+## Bắt đầu từ đây
+
+1. Đọc theo thứ tự các tệp trong `docs/huong-dan/`:
+
+   | Tệp | Nội dung |
+   |---|---|
+   | `01-de-bai.md` | Đề bài gốc, tiêu chí chấm, đề thật sự chấm gì |
+   | `02-kien-truc.md` | Kiến trúc, luồng dữ liệu, các tầng kiểm tra, **giao diện giữa các phần** |
+   | `03-hop-dong-du-lieu.md` | Đặc tả XML Academic (2.0, 2.1, 3.0), Finance, kiểu dùng chung, bảng ánh xạ, biểu phí |
+   | `04-rang-buoc-3-tang.md` | Ràng buộc nào thuộc XSD, Schematron, mã ứng dụng – và vì sao |
+   | `05-bo-mau.md` | 28 tài liệu mẫu phải có, tầng dừng và tổng tiền mong đợi |
+   | `06-thi-nghiem.md` | Thí nghiệm E1–E7: mỗi cái phải chứng minh điều gì |
+   | `07-phan-cong-lo-trinh.md` | Ai làm gì, ngày nào, mốc nghiệm thu M0–M5 |
+   | `08-bao-cao-demo-van-dap.md` | Dàn ý báo cáo, kịch bản demo, câu hỏi vấn đáp |
+
+2. Đọc `CONTRIBUTING.md` (quy trình nhánh, pull request, quy tắc của nhóm).
+3. Mỗi thư mục mã (`contracts/`, `xslt/`, `pipeline/`…) có `README.md` mô tả cần viết gì ở đó.
+4. Nếu có GitHub CLI: chạy một lần `bash scripts/create-issues.sh` để tạo issue theo bảng phân công.
+
+## Cấu trúc sẽ có khi xong
+
+```
+contracts/     XSD: common, academic (2.0/2.1), academic-v3, finance          – B
+rules/         Schematron: academic.sch, finance.sch                          – B
+xslt/          academic→finance, invoice→HTML, chuẩn hóa v3→v2                – C
+academic_app/  CSDL giả lập + API xuất XML                                    – A
+finance_app/   API nhận XML, biểu phí tariff.xml                              – C
+pipeline/      lõi kiểm tra/biến đổi, đường ống tích hợp, ký số               – A, B, C
+tests/         sinh mẫu + kiểm thử tự động                                    – B (chính)
+samples/       tài liệu mẫu (sinh bằng tests/make_samples.py)                  – B
+experiments/   thí nghiệm E1–E7                                               – mỗi người phần mình
+docs/          hướng dẫn, ghi chú từng người, báo cáo, vấn đáp, khai báo AI
+slides/        slide thuyết trình
+```
+
+## Công nghệ
+
+Python 3.10+, lxml (XSD, XSLT 1.0, Schematron), FastAPI + uvicorn, SQLite, requests, pytest,
+signxml (ký số, phần mở rộng), GitHub Actions. Không dùng Docker, hàng đợi, phân quyền
+(xem lý do ở `01-de-bai.md`).

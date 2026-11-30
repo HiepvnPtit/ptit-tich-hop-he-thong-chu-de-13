@@ -1,0 +1,14 @@
+# Người phụ trách mỗi thư mục được GitHub tự đề nghị duyệt PR chạm vào thư mục đó.
+# Bỏ dấu # ở đầu mỗi dòng và thay <github-A>, <github-B>, <github-C> bằng tên GitHub thật.
+# /academic_app/            @<github-A>
+# /pipeline/integrate.py    @<github-A>
+# /.github/workflows/       @<github-A>
+# /contracts/               @<github-B>
+# /rules/                   @<github-B>
+# /tests/test_samples.py    @<github-B>
+# /tests/test_evolution.py  @<github-B>
+# /experiments/e7/          @<github-B>
+# /xslt/                    @<github-C>
+# /finance_app/             @<github-C>
+# /pipeline/signing.py      @<github-C>
+# /tests/test_services.py   @<github-C>

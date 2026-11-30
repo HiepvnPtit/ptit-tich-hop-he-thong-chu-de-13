@@ -1,0 +1,8 @@
+# Mọi tệp văn bản lưu trong Git với xuống dòng LF, kể cả khi làm trên Windows.
+# Quan trọng với XML: đổi CRLF/LF làm đổi byte, ảnh hưởng so sánh C14N và chữ ký số.
+* text=auto eol=lf
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
