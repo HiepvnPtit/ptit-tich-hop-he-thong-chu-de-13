@@ -1,0 +1,46 @@
+name: CI
+
+# Chạy khi push lên bất kỳ nhánh nào và khi mở/cập nhật PR vào develop hoặc main.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [develop, main]
+
+# Push mới lên cùng nhánh thì hủy lần chạy cũ đang dở.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      # pytest trả mã 5 khi không tìm thấy test nào. Lúc đầu repo chưa có test,
+      # coi trường hợp đó là đạt để CI vẫn xanh; mọi mã lỗi khác vẫn làm CI đỏ.
+      - name: Chạy test
+        run: |
+          set +e
+          python -m pytest -q
+          code=$?
+          if [ "$code" -eq 5 ]; then
+            echo "Chưa có test nào – coi là đạt."
+            exit 0
+          fi
+          exit "$code"
+
+      # Các bước sẽ thêm dần khi đã có file tương ứng:
+      # - B có contracts/ và tests/make_samples.py: sinh mẫu, kiểm tra mẫu bằng xmllint.
+      # - Có experiments/run_experiments.py (M4): chạy thí nghiệm, upload thư mục output/.
