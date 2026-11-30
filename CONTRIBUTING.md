@@ -3,6 +3,14 @@
 ## 1. Chuẩn bị máy
 
 - Python 3.10 trở lên, Git, một trình soạn thảo (VS Code).
+- Lấy repo về và chuyển sang `develop`:
+  ```bash
+  git clone https://github.com/HiepvnPtit/ptit-tich-hop-he-thong-chu-de-13.git
+  cd ptit-tich-hop-he-thong-chu-de-13
+  git checkout develop
+  git config user.name "Tên của bạn"        # tên hiện trên commit
+  git config user.email "email-github@..."  # email gắn với tài khoản GitHub
+  ```
 - Tạo môi trường ảo trong thư mục repo:
   ```bash
   python -m venv .venv
@@ -50,6 +58,25 @@ Gắn tag cho mốc: `git tag M2 && git push origin M2`.
 Commit nhỏ, thông điệp nói rõ làm gì, gợi ý dạng `loại(phạm vi): nội dung`:
 `feat(xsd): thêm keyref cho coreq`, `fix(xslt): sai namespace mặc định`, `test(samples): thêm X13`,
 `docs(notes): giải thích parse_safe`.
+
+### Thiết lập trên GitHub (A làm một lần, ngày 1)
+
+Vào **Settings** của repo:
+
+1. **Collaborators** → mời B và C (quyền *Write*).
+2. **General → Default branch** → chọn `develop`.
+3. **General → Pull Requests** → bật *Allow squash merging* và *Allow merge commits*, tắt
+   *Allow rebase merging*; bật *Automatically delete head branches* (nhánh việc tự xóa sau khi gộp).
+4. **Rules → Rulesets → New branch ruleset**:
+   - `main`: *Restrict deletions*, *Block force pushes*, *Require a pull request before merging*
+     (1 người duyệt), *Require status checks to pass* – chọn job CI **sau khi** workflow CI đã chạy
+     ít nhất một lần (trước đó GitHub chưa có tên job để chọn).
+   - `develop`: *Restrict deletions*, *Block force pushes*.
+5. Sửa `.github/CODEOWNERS`: bỏ `#` và điền tên GitHub thật của A, B, C.
+
+> Repo **private** trên tài khoản GitHub Free không áp dụng ruleset (GitHub chỉ hiện cảnh báo).
+> Khi đó hoặc chuyển repo sang public, hoặc dùng GitHub Education (Pro miễn phí cho sinh viên),
+> hoặc cả nhóm tự giữ quy tắc trên.
 
 ## 3. Quy tắc của nhóm
 
