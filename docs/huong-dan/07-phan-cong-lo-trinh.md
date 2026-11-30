@@ -22,7 +22,7 @@ Trong suốt quá trình, mỗi người ghi dần vào `docs/notes/<mình>.md` 
 
 - **Cả nhóm:** đọc toàn bộ `docs/huong-dan/`; viết tay XML Academic và XML Finance cho cùng một phiếu
   (lý thuyết 3 TC + thực hành 1 TC), đặt ở `docs/xml-mau/`; đối chiếu với `03-hop-dong-du-lieu.md`.
-- **A:** `requirements.txt`; workflow CI chạy `pytest` khi push và khi mở PR vào `develop` hoặc `main` (lúc đầu chưa có test vẫn phải xanh); tạo nhánh `develop`, đặt làm nhánh mặc định; ruleset cho `main` (bắt buộc PR + duyệt + CI) và `develop` (chặn force push, chặn xóa).
+- **A:** `requirements.txt`; workflow CI chạy `pytest` khi push và khi mở PR vào `develop` hoặc `main` (lúc đầu chưa có test vẫn phải xanh); đặt `develop` làm nhánh mặc định.
 - **B:** `contracts/common.xsd`.
 - **C:** `finance_app/tariff.xml`; kiểm tra lại bảng ánh xạ trên hai XML viết tay.
 - **M0:** cả ba đồng ý hai XML mẫu và bảng ánh xạ; hợp đồng đóng băng.

@@ -67,16 +67,7 @@ Vào **Settings** của repo:
 2. **General → Default branch** → chọn `develop`.
 3. **General → Pull Requests** → bật *Allow squash merging* và *Allow merge commits*, tắt
    *Allow rebase merging*; bật *Automatically delete head branches* (nhánh việc tự xóa sau khi gộp).
-4. **Rules → Rulesets → New branch ruleset**:
-   - `main`: *Restrict deletions*, *Block force pushes*, *Require a pull request before merging*
-     (1 người duyệt), *Require status checks to pass* – chọn job CI **sau khi** workflow CI đã chạy
-     ít nhất một lần (trước đó GitHub chưa có tên job để chọn).
-   - `develop`: *Restrict deletions*, *Block force pushes*.
-5. Sửa `.github/CODEOWNERS`: bỏ `#` và điền tên GitHub thật của A, B, C.
-
-> Repo **private** trên tài khoản GitHub Free không áp dụng ruleset (GitHub chỉ hiện cảnh báo).
-> Khi đó hoặc chuyển repo sang public, hoặc dùng GitHub Education (Pro miễn phí cho sinh viên),
-> hoặc cả nhóm tự giữ quy tắc trên.
+4. Sửa `.github/CODEOWNERS`: bỏ `#` và điền tên GitHub thật của A, B, C.
 
 ## 3. Quy tắc của nhóm
 

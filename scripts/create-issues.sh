@@ -22,7 +22,7 @@ H="Đặc tả: docs/huong-dan/"
 
 echo "Ngày 1–2 → M0"
 issue "[Cả nhóm] Viết tay XML Academic + Finance mẫu, chốt hợp đồng (M0)" "ca-nhom" "Đặt ở docs/xml-mau/. ${H}03-hop-dong-du-lieu.md. Xong khi: cả ba đồng ý, hợp đồng đóng băng."
-issue "[A] requirements.txt, CI, nhánh develop mặc định, bảo vệ main và develop" "A" "CI chạy khi push và khi mở PR vào develop/main. Xong khi: CI xanh; main chỉ nhận PR (bắt buộc duyệt + CI); develop chặn force push và xóa nhánh."
+issue "[A] requirements.txt, CI, nhánh develop mặc định" "A" "CI chạy khi push và khi mở PR vào develop/main. Xong khi: CI xanh; develop là nhánh mặc định của repo."
 issue "[B] contracts/common.xsd" "B" "${H}03-hop-dong-du-lieu.md (Kiểu dùng chung)."
 issue "[C] finance_app/tariff.xml + kiểm tra bảng ánh xạ trên XML viết tay" "C" "${H}03-hop-dong-du-lieu.md (Biểu phí, Bảng ánh xạ)."
 
