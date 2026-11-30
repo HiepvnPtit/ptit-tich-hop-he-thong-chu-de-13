@@ -1,3 +1,5 @@
+<!-- PR việc thường: base = develop. PR lên main chỉ ở cuối mốc, do A mở. -->
+
 ## Làm gì
 
 <!-- Một hai câu: thay đổi gì, vì sao. -->

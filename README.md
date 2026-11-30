@@ -18,7 +18,8 @@ Mỗi thành viên tự viết phần mình phụ trách theo `docs/huong-dan/`,
    | `07-phan-cong-lo-trinh.md` | Ai làm gì, ngày nào, mốc nghiệm thu M0–M5 |
    | `08-bao-cao-demo-van-dap.md` | Dàn ý báo cáo, kịch bản demo, câu hỏi vấn đáp |
 
-2. Đọc `CONTRIBUTING.md` (quy trình nhánh, pull request, quy tắc của nhóm).
+2. Đọc `CONTRIBUTING.md`. Tóm tắt: làm trên nhánh việc → PR vào **`develop`**;
+   `main` chỉ nhận bản ổn định từ `develop` ở cuối mỗi mốc.
 3. Mỗi thư mục mã (`contracts/`, `xslt/`, `pipeline/`…) có `README.md` mô tả cần viết gì ở đó.
 4. Nếu có GitHub CLI: chạy một lần `bash scripts/create-issues.sh` để tạo issue theo bảng phân công.
 

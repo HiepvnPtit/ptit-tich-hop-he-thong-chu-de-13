@@ -12,14 +12,44 @@
 - Windows: đặt `PYTHONUTF8=1` để tiếng Việt không lỗi (PowerShell: `$env:PYTHONUTF8="1"`).
 - Gặp lỗi gì khi cài thì ghi vào `docs/setup-log.md`.
 
-## 2. Nhánh và pull request
+## 2. Nhánh: `main`, `develop` và nhánh việc
 
-- Không đẩy thẳng lên `main`. Mỗi việc (mỗi issue) một nhánh, tên `<chữ cái người>/<việc>`:
-  `a/academic-api`, `b/academic-xsd`, `c/xslt-finance`, `docs/bao-cao-chuong-4`.
-- Bắt đầu việc mới luôn từ `main` mới nhất: `git checkout main && git pull && git checkout -b b/academic-xsd`.
-- Mở pull request vào `main`, điền đủ mẫu PR, nhờ **một người khác** duyệt.
-- Chỉ gộp khi đã được duyệt và CI xanh (CI có từ ngày 2).
-- Commit nhỏ, thông điệp tiếng Việt nói rõ làm gì: `Thêm xs:keyref cho coreq trong academic.xsd`.
+```
+nhánh việc (a/..., b/..., c/...) ──PR──► develop ──PR (cuối mỗi mốc)──► main
+```
+
+| Nhánh | Dùng để | Ai được đưa thay đổi vào |
+|---|---|---|
+| `main` | Bản ổn định, đã qua mốc M0–M5; bản nộp bài | **Chỉ qua PR từ `develop`**, cuối mỗi mốc, cả 3 người đồng ý |
+| `develop` | Nơi gộp việc hằng ngày; nhánh mặc định của repo | **Mọi thành viên**, qua PR từ nhánh việc |
+| `a/...`, `b/...`, `c/...` | Một nhánh cho mỗi issue | Người làm issue đó |
+
+**Làm một việc:**
+
+```bash
+git checkout develop && git pull
+git checkout -b b/academic-xsd
+# ... sửa, commit nhỏ ...
+git push -u origin b/academic-xsd
+```
+
+Mở PR **vào `develop`** (mặc định đã là `develop`). Điều kiện gộp:
+
+- CI xanh.
+- Có **một người khác duyệt** nếu PR chạm vào mã hoặc hợp đồng dữ liệu; PR chỉ sửa `docs/notes/`,
+  `docs/setup-log.md`, `docs/van-dap.md` thì tự gộp được.
+- Người mở PR tự bấm gộp (Squash and merge) sau khi đủ điều kiện.
+
+**Đẩy thẳng vào `develop`** (không qua nhánh việc) chỉ dùng cho sửa lỗi chính tả trong tài liệu.
+Trước khi đẩy luôn `git pull --rebase` để không đè lên việc của người khác.
+
+**Lên `main` (A làm, cuối mỗi mốc):** mở PR `develop → main`, tiêu đề `Mốc M2: ...`, ghi trong mô tả
+những gì đã đạt; cả ba duyệt rồi gộp bằng *Create a merge commit* (giữ nguyên lịch sử của `develop`).
+Gắn tag cho mốc: `git tag M2 && git push origin M2`.
+
+Commit nhỏ, thông điệp nói rõ làm gì, gợi ý dạng `loại(phạm vi): nội dung`:
+`feat(xsd): thêm keyref cho coreq`, `fix(xslt): sai namespace mặc định`, `test(samples): thêm X13`,
+`docs(notes): giải thích parse_safe`.
 
 ## 3. Quy tắc của nhóm
 
