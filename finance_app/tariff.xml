@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tariffs>
+  <semester id="2026-1">
+    <rate kind="THEORY">600000</rate>
+    <rate kind="LAB">750000</rate>
+  </semester>
+  <semester id="2026-2">
+    <rate kind="THEORY">620000</rate>
+    <rate kind="LAB">780000</rate>
+  </semester>
+</tariffs>

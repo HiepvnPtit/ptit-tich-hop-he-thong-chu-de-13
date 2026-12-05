@@ -49,6 +49,109 @@ def check_rules(tree, sch):
 
 
 # ---------------------------------------------------------------------------
+# Phần của C: biểu phí, chuyển Academic sang Finance và kiểm tra Finance.
+# ---------------------------------------------------------------------------
+
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def _load_tariff():
+    return etree.parse(str(ROOT / "finance_app" / "tariff.xml"))
+
+
+@lru_cache(maxsize=None)
+def _load_c_xslt(relative_path):
+    path = ROOT / relative_path
+    if not path.exists():
+        raise Rejected("OUT_XSD", [f"thiếu XSLT {relative_path}"])
+    return etree.XSLT(etree.parse(str(path)))
+
+
+def load_rates(semester):
+    """Đọc đơn giá THEORY/LAB theo học kỳ; thiếu học kỳ hoặc cấu hình là Rejected(APP)."""
+    try:
+        root = _load_tariff().getroot()
+        node = root.xpath(f"./semester[@id=$semester]", semester=semester)
+        if not node:
+            raise Rejected("APP", [f"không có biểu phí cho học kỳ {semester}"])
+        rates = {rate.get("kind"): int(rate.text.strip())
+                 for rate in node[0].xpath("./rate")}
+        if set(rates) != {"THEORY", "LAB"}:
+            raise Rejected("APP", [f"biểu phí học kỳ {semester} thiếu THEORY hoặc LAB"])
+        return rates
+    except Rejected:
+        raise
+    except (etree.XMLSyntaxError, OSError, ValueError) as exc:
+        raise Rejected("APP", [f"không đọc được biểu phí: {exc}"]) from exc
+
+
+def academic_to_finance(data):
+    """Academic bytes -> Finance element đã qua OUT_XSD và OUT_RULES."""
+    academic = validate_academic(data)
+    semester = academic.get("semester")
+    rates = load_rates(semester)
+    try:
+        result = _load_c_xslt("xslt/academic_to_finance.xsl")(
+            academic, theoryRate=str(rates["THEORY"]), labRate=str(rates["LAB"]))
+    except etree.XSLTApplyError as exc:
+        raise Rejected("OUT_XSD", [str(exc)]) from exc
+    invoice = result.getroot()
+    try:
+        check_xsd(invoice, load_schema("contracts/finance.xsd"))
+    except Rejected as exc:
+        raise Rejected("OUT_XSD", exc.errors) from exc
+    try:
+        check_rules(invoice, isoschematron.Schematron(etree.parse(str(ROOT / "rules/finance.sch"))))
+    except Rejected as exc:
+        raise Rejected("OUT_RULES", exc.errors) from exc
+    return invoice
+
+
+def finance_accept(data):
+    """Finance tự xác thực hóa đơn: PARSE -> SIG (nếu bật) -> XSD -> RULES -> APP."""
+    tree = parse_safe(data)
+    root = _root(tree)
+
+    import os
+    if os.environ.get("REQUIRE_SIGNATURE") == "1":
+        ds = "{http://www.w3.org/2000/09/xmldsig#}Signature"
+        if root.find(ds) is None:
+            raise Rejected("SIG", ["thiếu chữ ký XMLDSig"])
+        try:
+            from pipeline.signing import verify
+            verify(tree)
+        except Rejected:
+            raise
+        except Exception as exc:
+            raise Rejected("SIG", [str(exc)]) from exc
+
+    try:
+        check_xsd(root, load_schema("contracts/finance.xsd"))
+    except Rejected as exc:
+        raise Rejected("XSD", exc.errors) from exc
+    try:
+        check_rules(root, isoschematron.Schematron(etree.parse(str(ROOT / "rules/finance.sch"))))
+    except Rejected as exc:
+        raise Rejected("RULES", exc.errors) from exc
+
+    semester = root.findtext("{%s}billingPeriod" % FIN_NS)
+    try:
+        tariffs = load_rates(semester)
+    except Rejected:
+        raise
+    ns = {"f": FIN_NS}
+    for line in root.xpath("./f:lineItems/f:line", namespaces=ns):
+        kind = line.get("kind")
+        if kind not in tariffs:
+            raise Rejected("APP", [f"loại môn {kind} không có trong biểu phí"])
+        if int(line.get("unitPrice")) != tariffs[kind]:
+            raise Rejected("APP", [f"đơn giá {kind} không khớp biểu phí học kỳ {semester}"])
+        if int(line.get("amount")) != int(line.get("credits")) * tariffs[kind]:
+            raise Rejected("APP", [f"thành tiền dòng {line.get('lineNo')} không khớp biểu phí"])
+    return root
+
+
+# ---------------------------------------------------------------------------
 # Phần của A: PARSE, VERSION, NORMALIZE và ghép các tầng phía Academic.
 # ---------------------------------------------------------------------------
 
@@ -60,6 +163,7 @@ from lxml import isoschematron
 ROOT = Path(__file__).resolve().parents[1]
 AC_NS = "http://university.example/academic"
 AC3_NS = "http://university.example/academic/v3"
+FIN_NS = "http://university.example/finance"
 
 # (namespace, schemaVersion) -> tệp XSD dùng để kiểm tra phiên bản đó.
 SUPPORTED_VERSIONS = {
