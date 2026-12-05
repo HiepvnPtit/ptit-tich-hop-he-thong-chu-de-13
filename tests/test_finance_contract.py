@@ -49,3 +49,10 @@ def test_duplicate_key(invoice, element, field, value):
     invoice.find(f".//{{{FIN}}}{element}").set(field, value)
     with pytest.raises(Rejected, match="XSD"):
         check_xsd(invoice, SCHEMA)
+
+def test_signed_invoice_amount(invoice):
+    line = invoice.find(".//{*}line")
+    line.set("amount", "+" + line.get("amount"))
+    check_xsd(invoice, SCHEMA)
+    check_rules(invoice, RULES)
+    assert line.get("amount").startswith("+")

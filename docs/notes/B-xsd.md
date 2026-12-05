@@ -30,7 +30,7 @@ V4 có đúng hai LAB và qua hai tầng. R5 có ba LAB trỏ tới một môn T
 | V7 · 2.1 | Chặn | Nhận | Chặn | Cùng namespace, thêm phone tùy chọn và giá trị phiên bản 2.1 |
 | V8 · 3.0 | Chặn | Chặn | Nhận | Namespace v3; tách familyName và givenName |
 
-Nâng bộ đọc trước khi bật bộ phát 2.1. XSD 2.x dùng một kiểu student với phone tùy chọn cho cả hai nhãn phiên bản. Nếu cần cấm nghiêm phone trên phiếu nhãn 2.0, bộ định tuyến phải chọn schema 2.0 đóng băng hoặc bổ sung một quy tắc được nhóm đồng ý. Với 3.0, phải xác thực trước khi chuẩn hóa, rồi kiểm tra lại kết quả 2.1. Ghép họ đệm và tên thành fullName làm mất ranh giới giữa hai trường. Các test C14N so hóa đơn của cùng một phiếu, tự chạy khi có hàm tích hợp của C.
+X13 mang nhãn 2.0 và có tên môn dài 101 ký tự: schema cũ nhận, schema mới từ chối. Trước khi nâng bộ đọc, rà soát các nguồn đang gửi tên môn dài 101–150 ký tự và thống nhất tên hợp lệ với bên sở hữu dữ liệu. Sau khi các nguồn đáp ứng giới hạn mới, nâng bộ đọc rồi mới bật bộ phát 2.1. XSD 2.x dùng một kiểu student với phone tùy chọn cho cả hai nhãn phiên bản. Nếu cần cấm nghiêm phone trên phiếu nhãn 2.0, bộ định tuyến phải chọn schema 2.0 đóng băng hoặc bổ sung một quy tắc được nhóm đồng ý. Với 3.0, phải xác thực trước khi chuẩn hóa, rồi kiểm tra lại kết quả 2.1. Ghép họ đệm và tên thành fullName làm mất ranh giới giữa hai trường. Các test C14N so hóa đơn của cùng một phiếu, tự chạy khi có hàm tích hợp của C.
 
 ## Dạy chéo 15 phút và demo
 

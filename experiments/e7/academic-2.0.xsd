@@ -1,7 +1,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:ac="http://university.example/academic" xmlns:cm="http://university.example/common"
            targetNamespace="http://university.example/academic" elementFormDefault="qualified">
-  <xs:import namespace="http://university.example/common" schemaLocation="../../contracts/common.xsd"/>
+  <xs:import namespace="http://university.example/common" schemaLocation="common.xsd"/>
   <xs:complexType name="Student">
     <xs:sequence>
       <xs:element name="studentId" type="cm:StudentId"/>

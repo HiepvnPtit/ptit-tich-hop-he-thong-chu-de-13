@@ -25,3 +25,9 @@ def test_same_invoice_after_evolution(version):
         data = etree.tostring(registration(PAIR, version=ver))
         return etree.tostring(xmlkit.academic_to_finance(data), method="c14n")
     assert invoice(version) == invoice("2.1")
+
+def test_old_reader_accepts_long_course_name():
+    tree = registration()
+    tree.find(".//{*}courseName").text = "A" * 101
+    assert schema("experiments/e7/academic-2.0.xsd").validate(tree)
+    assert not schema("contracts/academic.xsd").validate(tree)

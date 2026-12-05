@@ -52,7 +52,7 @@ def experiments():
         rows.append([case, verdict[dtd.validate(tree)], verdict[current.validate(tree)]])
     e5 = table(["Mẫu", "DTD", "XSD v2 trực tiếp"], rows)
     rows = []
-    for case in ("V2", "V7", "V8", "X10", "X12"):
+    for case in ("V2", "V7", "V8", "X10", "X12", "X13"):
         tree = sample(case, expected)
         rows.append([case, tree.getroot().get("schemaVersion"),
                      *[verdict[s.validate(tree)] for s in (old, current, v3)]])

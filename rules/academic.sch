@@ -4,7 +4,7 @@
     <rule context="ac:registration">
       <assert id="BR-05" test="count(ac:courses/ac:course[@kind='LAB']) &lt;= 2">Mỗi phiếu được đăng ký tối đa 2 môn LAB.</assert>
       <assert id="BR-01" test="sum(ac:courses/ac:course/ac:credits) &lt;= 24">Tổng tín chỉ của phiếu vượt 24.</assert>
-      <assert id="BR-04" test="substring(@semester,1,4) = substring(@submittedAt,1,4)">Năm nộp khác năm học kỳ.</assert>
+      <assert id="BR-04" test="substring(@semester,1,4) = substring-before(normalize-space(@submittedAt),'-')">Năm nộp khác năm học kỳ.</assert>
     </rule>
     <rule context="ac:course">
       <let name="target" value="@coreq"/>

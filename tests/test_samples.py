@@ -88,3 +88,14 @@ def test_sample_pipeline(case):
         assert caught.value.stage == row["stage"]
         if "rule" in row:
             assert any(f"[{row['rule']}]" in message for message in caught.value.errors)
+
+def test_signed_credits_and_extended_year():
+    tree = registration()
+    tree.find(".//{*}credits").text = "+3"
+    xmlkit.check_xsd(tree, V2)
+    xmlkit.check_rules(tree, RULES)
+    assert tree.findtext(".//{*}credits") == "+3"
+    tree.set("submittedAt", "20260-08-15T09:30:00")
+    xmlkit.check_xsd(tree, V2)
+    with pytest.raises(xmlkit.Rejected, match="BR-04"):
+        xmlkit.check_rules(tree, RULES)
