@@ -1,4 +1,4 @@
-# Thành viên B · Hợp đồng XML và kiểm thử
+# Thành viên B (Lê Xuân Dũng) · Hợp đồng XML và kiểm thử
 
 ## Ba tầng kiểm tra
 

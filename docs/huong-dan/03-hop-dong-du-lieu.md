@@ -22,6 +22,7 @@ này, rồi đóng băng (mốc M0).
 | Semester | `20YY-1`, `-2` hoặc `-3` |
 | Email | dạng email thông thường, tối đa 120 ký tự |
 | NonEmptyText | chuỗi **không rỗng kể cả sau khi bỏ khoảng trắng**, tối đa 150 ký tự (gợi ý: `xs:token` + `minLength`) |
+| CourseName | NonEmptyText nhưng tối đa **100** ký tự (tên môn; Finance chép sang `description`) |
 | Credits | số nguyên 1–6 |
 | MoneyVND | số nguyên không âm, tối đa 999.999.999 |
 | CourseKind | `THEORY` hoặc `LAB` |
