@@ -1,6 +1,8 @@
 # Chủ đề 13 – Tích hợp Academic và Finance bằng XML, XSD, XSLT
 
-Repo của nhóm 3 người. Phần B đã có hợp đồng XSD, Schematron, bộ 30 mẫu và kiểm thử cục bộ. CLI tích hợp, hai dịch vụ và XSLT đang chờ phần A/C.
+Repo của nhóm 3 người. Đã có: hợp đồng XSD, Schematron, bộ 30 mẫu, kiểm thử (B); parse an toàn,
+nhận diện phiên bản, đường ống `pipeline.integrate`, Academic API, E7a (A). Đang chờ: XSLT,
+`academic_to_finance()`, Finance API, ký số (C). Lệnh chạy đầy đủ ở mục [Chạy](#chạy) cuối trang.
 
 ### Chạy phần B
 
@@ -57,3 +59,24 @@ slides/        slide thuyết trình
 Python 3.10+, lxml (XSD, XSLT 1.0, Schematron), FastAPI + uvicorn, SQLite, requests, pytest,
 signxml (ký số, phần mở rộng), GitHub Actions. Không dùng Docker, hàng đợi, phân quyền
 (xem lý do ở `01-de-bai.md`).
+
+## Chạy
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+export PYTHONUTF8=1                                     # PowerShell: $env:PYTHONUTF8="1"
+
+python -m pytest -q                                     # toàn bộ test
+python -m pipeline.integrate files samples --no-send    # chạy bộ mẫu -> output/run_report.csv
+python -m experiments.run_experiments                   # thí nghiệm -> output/experiments.md
+
+# Hai dịch vụ thật (mỗi lệnh một cửa sổ)
+python -m academic_app.create_db                        # tạo academic_app/academic.db
+python -m academic_app.app                              # Academic, cổng 5001
+#   Finance (cổng 5002): theo finance_app/README.md
+python -m pipeline.integrate api REG-2026-0001 REG-2026-0002 REG-2026-0003 REG-2026-0004
+python -m pipeline.integrate api REG-2026-0001 --version 3.0
+```
+
+Đổi địa chỉ dịch vụ bằng biến môi trường `ACADEMIC_URL`, `FINANCE_URL`.

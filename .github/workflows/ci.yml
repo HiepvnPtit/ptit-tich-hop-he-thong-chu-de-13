@@ -41,6 +41,18 @@ jobs:
           fi
           exit "$code"
 
-      # Các bước sẽ thêm dần khi đã có file tương ứng:
-      # - B có contracts/ và tests/make_samples.py: sinh mẫu, kiểm tra mẫu bằng xmllint.
-      # - Có experiments/run_experiments.py (M4): chạy thí nghiệm, upload thư mục output/.
+      - name: Đường ống trên bộ mẫu (không gửi Finance)
+        # Chưa chặn CI: khi C chưa có academic_to_finance, mẫu hợp lệ báo NO_XSLT.
+        # Bỏ "|| true" khi run_report.csv toàn match (mốc M2).
+        run: python -m pipeline.integrate files samples --no-send || true
+
+      - name: Thí nghiệm
+        run: python -m experiments.run_experiments
+
+      - name: Lưu output/ làm minh chứng
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: output
+          path: output/
+          if-no-files-found: ignore

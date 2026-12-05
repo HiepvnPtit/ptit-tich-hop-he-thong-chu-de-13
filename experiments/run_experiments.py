@@ -61,7 +61,9 @@ def experiments():
 
 
 if __name__ == "__main__":
-    results = experiments()
+    from experiments import a_experiments
+
+    results = {**experiments(), **a_experiments.experiments()}
     output = ROOT / "output/experiments.md"
     output.parent.mkdir(exist_ok=True)
     report = "\n\n".join(f"## {name}\n\n{result}" for name, result in results.items())

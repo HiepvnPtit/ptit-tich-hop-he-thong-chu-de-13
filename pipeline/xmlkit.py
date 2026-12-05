@@ -46,3 +46,109 @@ def check_rules(tree, sch):
             message = failure.findtext("{http://purl.oclc.org/dsdl/svrl}text")
             errors.append(f"[{failure.get('id')}] {message.strip()}")
         raise Rejected("RULES", errors) from exc
+
+
+# ---------------------------------------------------------------------------
+# Phần của A: PARSE, VERSION, NORMALIZE và ghép các tầng phía Academic.
+# ---------------------------------------------------------------------------
+
+from functools import lru_cache
+from pathlib import Path
+
+from lxml import isoschematron
+
+ROOT = Path(__file__).resolve().parents[1]
+AC_NS = "http://university.example/academic"
+AC3_NS = "http://university.example/academic/v3"
+
+# (namespace, schemaVersion) -> tệp XSD dùng để kiểm tra phiên bản đó.
+SUPPORTED_VERSIONS = {
+    (AC_NS, "2.0"): "contracts/academic.xsd",
+    (AC_NS, "2.1"): "contracts/academic.xsd",
+    (AC3_NS, "3.0"): "contracts/academic-v3.xsd",
+}
+V3_TO_V2_XSL = "xslt/academic_v3_to_v2.xsl"
+
+
+def _root(tree):
+    return tree.getroot() if hasattr(tree, "getroot") else tree
+
+
+def parse_safe(data):
+    """bytes -> phần tử gốc. Không tải DTD, không mở thực thể, không ra mạng; có DOCTYPE là từ chối."""
+    if isinstance(data, str):
+        raise TypeError("parse_safe nhận bytes, không nhận str (để giữ đúng khai báo encoding)")
+    parser = etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True,
+                             dtd_validation=False, huge_tree=False, remove_blank_text=False)
+    try:
+        root = etree.fromstring(data, parser)
+    except etree.XMLSyntaxError as exc:
+        errors = [f"dòng {e.line}: {e.message}" for e in exc.error_log] or [str(exc)]
+        raise Rejected("PARSE", errors) from exc
+    if root.getroottree().docinfo.doctype:
+        raise Rejected("PARSE", ["tài liệu có DOCTYPE; hợp đồng không cho phép DTD/thực thể"])
+    return root
+
+
+def detect_version(tree):
+    """Trả (namespace, schemaVersion) nếu được hỗ trợ, ngược lại Rejected("VERSION")."""
+    root = _root(tree)
+    key = (etree.QName(root).namespace, root.get("schemaVersion"))
+    if key not in SUPPORTED_VERSIONS:
+        namespace = key[0] or "(không có namespace)"
+        raise Rejected("VERSION", [f"không hỗ trợ namespace {namespace} với schemaVersion={key[1]}"])
+    return key
+
+
+@lru_cache(maxsize=None)
+def load_schema(relative_path):
+    return etree.XMLSchema(etree.parse(str(ROOT / relative_path)))
+
+
+@lru_cache(maxsize=None)
+def load_rules(relative_path="rules/academic.sch"):
+    return isoschematron.Schematron(etree.parse(str(ROOT / relative_path)))
+
+
+@lru_cache(maxsize=None)
+def _load_xslt(relative_path):
+    path = ROOT / relative_path
+    if not path.exists():
+        raise Rejected("NORMALIZE", [f"chưa có {relative_path} (XSLT chuẩn hóa của C)"])
+    return etree.XSLT(etree.parse(str(path)))
+
+
+def normalize(tree):
+    """Cây vừa parse -> cây Academic v2 hợp lệ (VERSION -> XSD -> NORMALIZE).
+
+    Bản 2.0/2.1 giữ nguyên. Bản 3.0 được XSLT của C chuyển về 2.1, rồi kiểm tra lại bằng
+    academic.xsd: lỗi lúc này là lỗi của bộ chuyển, nên báo ở tầng NORMALIZE chứ không phải XSD.
+    """
+    root = _root(tree)
+    version = detect_version(root)
+    check_xsd(root, load_schema(SUPPORTED_VERSIONS[version]))
+    if version[1] != "3.0":
+        return root
+    try:
+        result = _load_xslt(V3_TO_V2_XSL)(root)
+    except etree.XSLTApplyError as exc:
+        raise Rejected("NORMALIZE", [str(exc)]) from exc
+    converted = result.getroot()
+    if converted is None:
+        raise Rejected("NORMALIZE", ["XSLT chuẩn hóa không sinh ra tài liệu"])
+    try:
+        detect_version(converted)
+        check_xsd(converted, load_schema("contracts/academic.xsd"))
+    except Rejected as exc:
+        raise Rejected("NORMALIZE", exc.errors) from exc
+    return converted
+
+
+def validate_academic(data):
+    """PARSE -> VERSION -> XSD -> NORMALIZE -> RULES. Trả cây Academic v2 sẵn sàng cho XSLT.
+
+    academic_to_finance() của C có thể gọi hàm này rồi chỉ cần làm XSLT, OUT_XSD, OUT_RULES.
+    """
+    tree = normalize(parse_safe(data))
+    check_rules(tree, load_rules())
+    return tree
