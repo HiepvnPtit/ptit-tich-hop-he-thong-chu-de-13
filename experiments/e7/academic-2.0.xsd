@@ -1,0 +1,47 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:ac="http://university.example/academic" xmlns:cm="http://university.example/common"
+           targetNamespace="http://university.example/academic" elementFormDefault="qualified">
+  <xs:import namespace="http://university.example/common" schemaLocation="../../contracts/common.xsd"/>
+  <xs:complexType name="Student">
+    <xs:sequence>
+      <xs:element name="studentId" type="cm:StudentId"/>
+      <xs:element name="fullName" type="cm:NonEmptyText"/>
+      <xs:element name="email" type="cm:Email"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Course">
+    <xs:sequence>
+      <xs:element name="courseCode" type="cm:CourseCode"/>
+      <xs:element name="courseName" type="cm:NonEmptyText"/>
+      <xs:element name="credits" type="cm:Credits"/>
+    </xs:sequence>
+    <xs:attribute name="kind" type="cm:CourseKind" use="required"/>
+    <xs:attribute name="coreq" type="cm:CourseCode"/>
+  </xs:complexType>
+  <xs:element name="registration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="student" type="ac:Student"/>
+        <xs:element name="courses">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="course" type="ac:Course" maxOccurs="10"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="2.0"/>
+      <xs:attribute name="registrationId" type="cm:RegistrationId" use="required"/>
+      <xs:attribute name="semester" type="cm:Semester" use="required"/>
+      <xs:attribute name="submittedAt" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+    <xs:key name="courseKey">
+      <xs:selector xpath="ac:courses/ac:course"/>
+      <xs:field xpath="ac:courseCode"/>
+    </xs:key>
+    <xs:keyref name="corequisite" refer="ac:courseKey">
+      <xs:selector xpath="ac:courses/ac:course"/>
+      <xs:field xpath="@coreq"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

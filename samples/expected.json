@@ -1,0 +1,134 @@
+{
+  "V1": {
+    "path": "valid/V1.xml",
+    "stage": "PASS",
+    "totalCredits": 3,
+    "totalAmount": 1800000
+  },
+  "V2": {
+    "path": "valid/V2.xml",
+    "stage": "PASS",
+    "totalCredits": 4,
+    "totalAmount": 2550000
+  },
+  "V3": {
+    "path": "valid/V3.xml",
+    "stage": "PASS",
+    "totalCredits": 24,
+    "totalAmount": 14400000
+  },
+  "V4": {
+    "path": "valid/V4.xml",
+    "stage": "PASS",
+    "totalCredits": 18,
+    "totalAmount": 11100000
+  },
+  "V5": {
+    "path": "valid/V5.xml",
+    "stage": "PASS",
+    "totalCredits": 4,
+    "totalAmount": 2640000
+  },
+  "V6": {
+    "path": "valid/V6.xml",
+    "stage": "PASS",
+    "totalCredits": 6,
+    "totalAmount": 3600000
+  },
+  "V7": {
+    "path": "valid/V7.xml",
+    "stage": "PASS",
+    "totalCredits": 4,
+    "totalAmount": 2550000
+  },
+  "V8": {
+    "path": "valid/V8.xml",
+    "stage": "PASS",
+    "totalCredits": 3,
+    "totalAmount": 1800000
+  },
+  "W1": {
+    "path": "not_wellformed/W1.xml",
+    "stage": "PARSE"
+  },
+  "A1": {
+    "path": "attack/A1.xml",
+    "stage": "PARSE"
+  },
+  "X1": {
+    "path": "version_invalid/X1.xml",
+    "stage": "VERSION"
+  },
+  "N1": {
+    "path": "version_invalid/N1.xml",
+    "stage": "VERSION"
+  },
+  "N2": {
+    "path": "version_invalid/N2.xml",
+    "stage": "VERSION"
+  },
+  "X2": {
+    "path": "xsd_invalid/X2.xml",
+    "stage": "XSD"
+  },
+  "X3": {
+    "path": "xsd_invalid/X3.xml",
+    "stage": "XSD"
+  },
+  "X4": {
+    "path": "xsd_invalid/X4.xml",
+    "stage": "XSD"
+  },
+  "X5": {
+    "path": "xsd_invalid/X5.xml",
+    "stage": "XSD"
+  },
+  "X6": {
+    "path": "xsd_invalid/X6.xml",
+    "stage": "XSD"
+  },
+  "X7": {
+    "path": "xsd_invalid/X7.xml",
+    "stage": "XSD"
+  },
+  "X8": {
+    "path": "xsd_invalid/X8.xml",
+    "stage": "XSD"
+  },
+  "X9": {
+    "path": "xsd_invalid/X9.xml",
+    "stage": "XSD"
+  },
+  "X10": {
+    "path": "xsd_invalid/X10.xml",
+    "stage": "XSD"
+  },
+  "X11": {
+    "path": "xsd_invalid/X11.xml",
+    "stage": "XSD"
+  },
+  "X12": {
+    "path": "xsd_invalid/X12.xml",
+    "stage": "XSD"
+  },
+  "R1": {
+    "path": "rule_invalid/R1.xml",
+    "stage": "RULES",
+    "rule": "BR-01"
+  },
+  "R2": {
+    "path": "rule_invalid/R2.xml",
+    "stage": "RULES",
+    "rule": "BR-02"
+  },
+  "R3": {
+    "path": "rule_invalid/R3.xml",
+    "stage": "RULES",
+    "rule": "BR-03"
+  },
+  "R4": {
+    "path": "rule_invalid/R4.xml",
+    "stage": "RULES",
+    "rule": "BR-04"
+  }
+}

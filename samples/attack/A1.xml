@@ -1,0 +1,2 @@
+<!DOCTYPE registration [<!ENTITY marker SYSTEM "urn:example:unused">]>
+<registration xmlns="http://university.example/academic" schemaVersion="2.0" semester="2026-1" registrationId="REG-2026-0001" submittedAt="2026-08-15T09:30:00"><student><studentId>SV20260001</studentId><fullName>Nguy&#7877;n Minh An</fullName><email>an+ptit@example.org</email></student><courses><course kind="THEORY"><courseCode>IS301</courseCode><courseName>H&#7885;c ph&#7847;n 1</courseName><credits>3</credits></course></courses></registration>

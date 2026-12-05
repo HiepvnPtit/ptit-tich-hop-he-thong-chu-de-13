@@ -1,0 +1,55 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:f="http://university.example/finance" xmlns:cm="http://university.example/common"
+           targetNamespace="http://university.example/finance" elementFormDefault="qualified">
+  <xs:import namespace="http://university.example/common" schemaLocation="common.xsd"/>
+  <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="signature-slot.xsd"/>
+  <xs:complexType name="Line">
+    <xs:sequence><xs:element name="description" type="cm:NonEmptyText"/></xs:sequence>
+    <xs:attribute name="lineNo" type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="itemCode" type="cm:CourseCode" use="required"/>
+    <xs:attribute name="kind" type="cm:CourseKind" use="required"/>
+    <xs:attribute name="credits" type="cm:Credits" use="required"/>
+    <xs:attribute name="unitPrice" type="cm:MoneyVND" use="required"/>
+    <xs:attribute name="amount" type="cm:MoneyVND" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="Subtotal">
+    <xs:attribute name="kind" type="cm:CourseKind" use="required"/>
+    <xs:attribute name="credits" type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="amount" type="cm:MoneyVND" use="required"/>
+  </xs:complexType>
+  <xs:element name="invoiceRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="payer">
+          <xs:complexType><xs:sequence>
+            <xs:element name="payerId" type="cm:StudentId"/>
+            <xs:element name="payerName" type="cm:NonEmptyText"/>
+            <xs:element name="contactEmail" type="cm:Email"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="billingPeriod" type="cm:Semester"/>
+        <xs:element name="issueDate" type="xs:date"/>
+        <xs:element name="lineItems">
+          <xs:complexType><xs:sequence>
+            <xs:element name="line" type="f:Line" maxOccurs="10"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="summary">
+          <xs:complexType><xs:sequence>
+            <xs:element name="subtotal" type="f:Subtotal" maxOccurs="2"/>
+            <xs:element name="totalCredits" type="xs:positiveInteger"/>
+            <xs:element name="totalAmount" type="cm:MoneyVND"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element ref="ds:Signature" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="schemaVersion" type="xs:string" fixed="1.0" use="required"/>
+      <xs:attribute name="requestId" use="required">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:pattern value="INV-REG-[0-9]{4}-[0-9]{4}"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="currency" type="xs:string" fixed="VND" use="required"/>
+    </xs:complexType>
+    <xs:key name="lineNumber"><xs:selector xpath="f:lineItems/f:line"/><xs:field xpath="@lineNo"/></xs:key>
+    <xs:key name="subtotalKind"><xs:selector xpath="f:summary/f:subtotal"/><xs:field xpath="@kind"/></xs:key>
+  </xs:element>
+</xs:schema>
