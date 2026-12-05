@@ -42,7 +42,7 @@ Nội dung theo đúng thứ tự:
 
 - `student`: `studentId` (StudentId), `fullName` (NonEmptyText), `email` (Email), `phone` (Phone, **không bắt buộc**, có từ 2.1).
 - `courses`: 1–10 phần tử `course`. Mỗi `course` có thuộc tính `kind` (bắt buộc) và `coreq`
-  (CourseCode, không bắt buộc – môn lý thuyết đi kèm môn thực hành), nội dung `courseCode`, `courseName`, `credits`.
+  (CourseCode, không bắt buộc – môn lý thuyết đi kèm môn thực hành), nội dung `courseCode`, `courseName`, `credits`. `courseName` dùng kiểu CourseName, dài 1–100 ký tự sau chuẩn hóa khoảng trắng (xs:token). Một phiếu có tối đa hai môn LAB (BR-05).
 - Khóa: `courseCode` không trùng trong một phiếu. `coreq` phải trỏ tới một `courseCode` có trong cùng phiếu.
 
 ## Academic – phiên bản 3.0 – `contracts/academic-v3.xsd`

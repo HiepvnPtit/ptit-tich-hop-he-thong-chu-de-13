@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<registration xmlns="http://university.example/academic" schemaVersion="2.0" semester="2026-1" registrationId="REG-2026-0006" submittedAt="2026-08-15T09:30:00">
+  <student>
+    <studentId>SV20260001</studentId>
+    <fullName>Nguyễn Minh An</fullName>
+    <email>an+ptit@example.org</email>
+  </student>
+  <courses>
+    <course kind="THEORY">
+      <courseCode>IS301</courseCode>
+      <courseName>Dữ liệu &amp; tích hợp</courseName>
+      <credits>3</credits>
+    </course>
+    <course kind="THEORY">
+      <courseCode>IS302</courseCode>
+      <courseName>Học phần 2</courseName>
+      <credits>3</credits>
+    </course>
+  </courses>
+</registration>

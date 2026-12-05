@@ -6,4 +6,5 @@
 |---|---|---|---|---|---|
 | | Cả nhóm | Kế hoạch, đặc tả, phân công trong `docs/huong-dan/` | Claude | Soạn kế hoạch và đặc tả ban đầu | Cả nhóm đọc, chốt ở mốc M0 |
 | 2026-11-30 | A | `requirements.txt`, `.github/workflows/ci.yml` | Claude | Soạn danh sách thư viện và workflow CI ngày 1 (xử lý pytest trả mã 5 khi chưa có test) | Đọc từng dòng; xem CI chạy xanh trên tab Actions sau khi push |
-| | | | | | |
+| 2026-12-05 | B | XSD, Schematron, bộ mẫu và test nền, E3/E5/E6/E7b-c, ghi chú, báo cáo và slide | Codex, Computer Use | Triển khai từ đặc tả trên nhánh dự án, chụp các mốc và soạn tài liệu. Lượt đầu chỉ bao gồm 28 mẫu nền. | Công cụ chạy pytest và các thí nghiệm cục bộ. Ảnh, lệnh và kết quả trong báo cáo; thành viên B cần tự đọc lại, trình bày và nhờ A/C duyệt. |
+| 2026-12-05 | B | Phần ngày 7–9 được giao tự làm | Codex, Computer Use | Theo yêu cầu của người dùng, AI đã viết BR-05, giới hạn courseName, mẫu R5/X13, kiểm thử biên, lời giải thích và cập nhật tài liệu. | 30/30 mẫu qua kiểm tra hợp đồng; toàn bộ pytest có 50 đạt và 32 bỏ qua do thiếu pipeline A/C. Ảnh 12–13 lưu đầu ra thực tế. |
