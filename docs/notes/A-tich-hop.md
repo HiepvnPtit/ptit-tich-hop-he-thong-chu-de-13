@@ -1,4 +1,4 @@
-# Ghi chú giải thích – A – Tích hợp & Academic
+# Ghi chú giải thích – A (Vương Ngọc Hiệp) – Tích hợp & Academic
 
 Viết dần trong lúc làm, bằng lời của mình. Mỗi mục: làm gì, vì sao thiết kế như vậy,
 làm khác đi thì chuyện gì xảy ra (dẫn chứng bằng test hoặc thí nghiệm).

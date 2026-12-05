@@ -1,13 +1,15 @@
 name: CI
 
-# Chạy khi push lên bất kỳ nhánh nào và khi mở/cập nhật PR vào develop hoặc main.
+# Khi nào chạy:
+#   - push lên bất kỳ nhánh nào (kể cả nhánh việc a/..., b/..., c/...);
+#   - mở hoặc cập nhật pull request vào develop hoặc main.
 on:
   push:
     branches: ["**"]
   pull_request:
     branches: [develop, main]
 
-# Push mới lên cùng nhánh thì hủy lần chạy cũ đang dở.
+# Cùng một nhánh/PR chỉ giữ lần chạy mới nhất: push tiếp thì lần chạy cũ đang dở bị hủy.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -16,31 +18,40 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      PYTHONUTF8: "1"
+      PYTHONUTF8: "1"  # in tiếng Việt ra log không lỗi mã hóa
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          cache: pip  # tái dùng gói đã tải theo nội dung requirements.txt
 
       - name: Cài thư viện
         run: pip install -r requirements.txt
 
-      # pytest trả mã 5 khi không tìm thấy test nào. Lúc đầu repo chưa có test,
-      # coi trường hợp đó là đạt để CI vẫn xanh; mọi mã lỗi khác vẫn làm CI đỏ.
+      # Bước chính: test lỗi thì CI đỏ.
+      # Test cần phần của C (academic_to_finance, XSLT) đang được pytest bỏ qua (skipped), không tính là lỗi.
       - name: Chạy test
-        run: |
-          set +e
-          python -m pytest -q
-          code=$?
-          if [ "$code" -eq 5 ]; then
-            echo "Chưa có test nào – coi là đạt."
-            exit 0
-          fi
-          exit "$code"
+        run: python -m pytest -q -rs
 
-      # Các bước sẽ thêm dần khi đã có file tương ứng:
-      # - B có contracts/ và tests/make_samples.py: sinh mẫu, kiểm tra mẫu bằng xmllint.
-      # - Có experiments/run_experiments.py (M4): chạy thí nghiệm, upload thư mục output/.
+      # Chạy 30 mẫu qua đường ống, ghi output/run_report.csv. Không gửi sang Finance.
+      # Tạm thời bước này KHÔNG làm CI đỏ ("|| true"), vì khi chưa có phần của C,
+      # 8 mẫu hợp lệ báo NO_XSLT nên lệnh trả mã 1 (lệch kỳ vọng).
+      # Khi run_report.csv toàn "yes" (mốc M2) thì bỏ "|| true" để lệch kỳ vọng là CI đỏ.
+      - name: Đường ống trên bộ mẫu
+        run: python -m pipeline.integrate files samples --no-send || true
+
+      # Ghi output/experiments.md (E3, E5, E7a, E7b–c, Finance tắt). Lỗi thì CI đỏ.
+      - name: Thí nghiệm
+        run: python -m experiments.run_experiments
+
+      # Tải output/ lên trang của lần chạy (mục Artifacts) làm minh chứng cho báo cáo.
+      # always(): vẫn tải lên khi bước trước lỗi, để xem được chỗ hỏng.
+      - name: Lưu output/
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: output
+          path: output/
+          if-no-files-found: ignore

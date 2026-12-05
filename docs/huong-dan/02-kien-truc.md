@@ -32,9 +32,9 @@ Bất kỳ tầng nào từ chối: ghi log tên tầng + lỗi, dừng xử lý
 |---|---|---|
 | PARSE | Có đúng cú pháp XML và an toàn không? | W1, A1 |
 | VERSION | Theo hợp đồng phiên bản nào, có được hỗ trợ không? | X1, N1, N2 |
-| XSD | Có đúng hình dạng: cấu trúc, kiểu, khoảng giá trị, khóa? | X2–X12 |
+| XSD | Có đúng hình dạng: cấu trúc, kiểu, khoảng giá trị, khóa? | X2–X13 |
 | NORMALIZE | Bộ chuyển phiên bản có sinh ra tài liệu v2 hợp lệ không? | (kiểm tra nội bộ) |
-| RULES | Có đúng quy tắc liên quan nhiều phần tử trong cùng tài liệu? | R1–R4 |
+| RULES | Có đúng quy tắc liên quan nhiều phần tử trong cùng tài liệu? | R1–R5 |
 | APP | Có khớp dữ liệu nằm ngoài tài liệu (biểu phí, CSDL)? | E2, gửi trùng |
 | SIG | Có bị sửa trên đường đi, có đúng do Academic gửi? | E4 |
 | OUT_XSD / OUT_RULES | XSLT có sinh ra tài liệu Finance đúng hợp đồng không? | E2 |
