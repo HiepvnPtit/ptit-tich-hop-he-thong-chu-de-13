@@ -40,16 +40,18 @@ không được lấy số từ chính XSLT làm kỳ vọng.
 | | X10 | v3 thiếu givenName | XSD |
 | | X11 | Phone `+84912345678` | XSD |
 | | X12 | Khai báo namespace v3 nhưng cấu trúc v2 | XSD |
+| | X13 | Tên môn gồm 101 ký tự | XSD |
 | `rule_invalid/` | R1 | 5 môn × 5 TC = 25 | RULES (BR-01) |
 | | R2 | Môn LAB không có coreq | RULES (BR-02) |
 | | R3 | coreq trỏ tới một môn LAB | RULES (BR-03) |
 | | R4 | Học kỳ 2026-1 nhưng nộp năm 2025 | RULES (BR-04) |
+| | R5 | Ba môn LAB cùng trỏ tới một môn THEORY hợp lệ | RULES (BR-05) |
 
-Tổng: 8 hợp lệ, 20 không hợp lệ (đề yêu cầu tối thiểu 5 và 3).
+Tổng: 8 hợp lệ, 22 không hợp lệ (đề yêu cầu tối thiểu 5 và 3).
 
 ## Cách kiểm chứng
 
 - `tests/test_samples.py`: với mỗi mẫu, chạy `academic_to_finance`; mẫu hợp lệ phải ra đúng tổng TC và
-  tổng tiền; mẫu không hợp lệ phải bị `Rejected` với đúng `stage` (và đúng mã quy tắc với R1–R4).
+  tổng tiền; mẫu không hợp lệ phải bị `Rejected` với đúng `stage` (và đúng mã quy tắc với R1–R5).
 - Thêm một test: đếm có ít nhất 5 mẫu hợp lệ và 3 không hợp lệ.
 - `pipeline.integrate files ...` trên toàn bộ thư mục phải cho `run_report.csv` toàn `PASS`.

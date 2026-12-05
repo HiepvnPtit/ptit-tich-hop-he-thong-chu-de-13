@@ -14,7 +14,7 @@
   <xs:complexType name="Course">
     <xs:sequence>
       <xs:element name="courseCode" type="cm:CourseCode"/>
-      <xs:element name="courseName" type="cm:NonEmptyText"/>
+      <xs:element name="courseName" type="cm:CourseName"/>
       <xs:element name="credits" type="cm:Credits"/>
     </xs:sequence>
     <xs:attribute name="kind" type="cm:CourseKind" use="required"/>

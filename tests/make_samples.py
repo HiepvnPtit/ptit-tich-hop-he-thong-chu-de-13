@@ -107,6 +107,9 @@ def generate(folder):
     root = registration(namespace=AC + "/v3")
     root.set("schemaVersion", "3.0")
     invalid("X12", root)
+    root = registration()
+    root.find(".//{*}courseName").text = "Đ" * 101
+    invalid("X13", root)
     r2 = registration(PAIR)
     del r2[1][1].attrib["coreq"]
     r3 = registration(PAIR + [(LAB, 1)])
@@ -115,6 +118,7 @@ def generate(folder):
     r4.set("submittedAt", "2025-08-15T09:30:00")
     for n, root in enumerate([registration([(THEORY, 5)] * 5), r2, r3, r4], 1):
         save(f"R{n}", "rule_invalid", root, "RULES", rule=f"BR-0{n}")
+    save("R5", "rule_invalid", registration(ONE + [(LAB, 1)] * 3), "RULES", rule="BR-05")
     (folder / "expected.json").write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
     return expected
 

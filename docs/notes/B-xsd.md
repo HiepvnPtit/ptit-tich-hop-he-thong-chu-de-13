@@ -16,6 +16,12 @@ BR-02 đặt hai điều kiện trên cùng phần tử `course`: khi kind là L
 
 Phía Finance, FR-01 kiểm tra số tiền mỗi dòng, FR-02 kiểm tra thứ tự số dòng. FR-03 đối chiếu tập loại môn và hai tổng phụ (tiền, tín chỉ) cho từng loại. FR-04 và FR-05 đối chiếu hai tổng cuối với chi tiết. `check_xsd` trả danh sách lỗi có số dòng; `check_rules` đọc mã assert trong SVRL để giữ các thông báo BR/FR cho pipeline. Có thể chạy riêng bằng `python -m pytest -q tests/test_finance_contract.py`.
 
+## Hai giới hạn bổ sung của phần B
+
+Trong hợp đồng hiện tại, cả LAB và THEORY đều là phần tử course. maxOccurs giới hạn số lần xuất hiện của course, còn BR-05 cần đếm riêng các phần tử có @kind='LAB'. XSD 1.0 không có phép assert để đếm theo điều kiện này. Schematron dùng count(ac:courses/ac:course[@kind='LAB']) <= 2 trên từng registration.
+
+V4 có đúng hai LAB và qua hai tầng. R5 có ba LAB trỏ tới một môn THEORY, tổng 6 tín chỉ, qua XSD rồi dừng đúng BR-05. X13 có tên môn dài 101 ký tự, dừng tại XSD. Bộ schema hiện hành cho các bản 2.0, 2.1 và 3.0 chấp nhận 100 ký tự sau chuẩn hóa khoảng trắng. Bản 2.0 đóng băng dùng làm đối chứng E7 vẫn giữ hợp đồng cũ.
+
 ## Phiên bản và thứ tự triển khai
 
 | Bản gửi | Bộ đọc 2.0 cũ | Bộ đọc 2.x mới | Bộ đọc 3.0 | Lý do |

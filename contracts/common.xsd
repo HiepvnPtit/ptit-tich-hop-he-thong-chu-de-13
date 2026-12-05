@@ -1,4 +1,4 @@
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://university.example/common">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://university.example/common" targetNamespace="http://university.example/common">
   <xs:simpleType name="StudentId">
     <xs:restriction base="xs:string">
       <xs:pattern value="SV[0-9]{8}"/>
@@ -24,6 +24,11 @@
     <xs:restriction base="xs:token">
       <xs:minLength value="1"/>
       <xs:maxLength value="150"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CourseName">
+    <xs:restriction base="cm:NonEmptyText">
+      <xs:maxLength value="100"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="Credits">

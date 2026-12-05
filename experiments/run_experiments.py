@@ -31,7 +31,7 @@ def experiments():
     v3 = schema("contracts/academic-v3.xsd")
     rules = isoschematron.Schematron(etree.parse(str(ROOT / "rules/academic.sch")))
     rows = []
-    for case in ("R1", "R2", "R3", "R4"):
+    for case in ("R1", "R2", "R3", "R4", "R5"):
         tree = sample(case, expected)
         check_xsd(tree, current)
         try:

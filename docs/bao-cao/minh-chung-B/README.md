@@ -14,4 +14,6 @@
 | [08 · E7](08-e7.png) | Đọc các phiếu 2.0, 2.1, 3.0 với ba schema. V7 chỉ qua schema 2.x mới; V8 chỉ qua v3. |
 | [09 · E6](09-e6.png) | Cùng 20.000 phiếu; đỉnh bộ nhớ DOM 162,3 MiB, iterparse 23,7 MiB. |
 | [10 · Slide](10-slide-e7.png) | Xem trước slide E7 trong bộ PowerPoint của B; bảng trình bày kết quả tương thích. |
-| [11 · Báo cáo](11-bao-cao.png) | Kiểm tra bố cục 9 trang sau khi Microsoft Word xuất bản xem thử. |
+| [11 · Báo cáo](11-bao-cao.png) | Kiểm tra bố cục 9 trang sau khi Microsoft Word xuất bản xem thử ở mốc 28 mẫu. |
+| [12 · Biên của hai ràng buộc](12-r5-x13.png) | Đọc kết quả validator: 100 ký tự đạt, 101 bị loại; V4 có 2 LAB đạt, R5 có 3 LAB chỉ vi phạm BR-05. |
+| [13 · Kiểm thử 30 mẫu](13-kiem-thu-30-mau.png) | Chạy riêng 30 mẫu hợp đồng và toàn bộ pytest: 50 đạt, 32 ca tích hợp chờ A/C. |

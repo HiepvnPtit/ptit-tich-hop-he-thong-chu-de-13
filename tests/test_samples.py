@@ -4,7 +4,7 @@ from lxml import etree, isoschematron
 import pytest
 
 from pipeline import xmlkit
-from tests.make_samples import AC, FIN, ROOT, generate
+from tests.make_samples import AC, FIN, ROOT, generate, registration
 
 SAMPLES = ROOT / "samples"
 EXPECTED = json.loads((SAMPLES / "expected.json").read_text(encoding="utf-8"))
@@ -22,10 +22,18 @@ RULES = isoschematron.Schematron(etree.parse(str(ROOT / "rules/academic.sch")))
 def test_reproducible_samples(tmp_path):
     generate(tmp_path)
     valid = sum(row["stage"] == "PASS" for row in EXPECTED.values())
-    assert valid >= 5 and len(EXPECTED) - valid >= 3
+    assert valid == 8 and len(EXPECTED) == 30
     for file in [*SAMPLES.rglob("*.xml"), SAMPLES / "expected.json"]:
         assert file.read_bytes().replace(b"\r\n", b"\n") == (
             tmp_path / file.relative_to(SAMPLES)).read_bytes().replace(b"\r\n", b"\n")
+
+
+@pytest.mark.parametrize("version,schema", [("2.0", V2), ("2.1", V2), ("3.0", V3)])
+@pytest.mark.parametrize("length", [100, 101])
+def test_course_name_limit(version, schema, length):
+    tree = registration(version=version)
+    tree.find(".//{*}courseName").text = "Đ" * length
+    assert schema.validate(tree) == (length == 100)
 
 
 @pytest.mark.parametrize("case", EXPECTED)

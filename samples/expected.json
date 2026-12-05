@@ -111,6 +111,10 @@
     "path": "xsd_invalid/X12.xml",
     "stage": "XSD"
   },
+  "X13": {
+    "path": "xsd_invalid/X13.xml",
+    "stage": "XSD"
+  },
   "R1": {
     "path": "rule_invalid/R1.xml",
     "stage": "RULES",
@@ -130,5 +134,10 @@
     "path": "rule_invalid/R4.xml",
     "stage": "RULES",
     "rule": "BR-04"
+  },
+  "R5": {
+    "path": "rule_invalid/R5.xml",
+    "stage": "RULES",
+    "rule": "BR-05"
   }
 }
