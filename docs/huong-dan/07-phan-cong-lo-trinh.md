@@ -2,11 +2,11 @@
 
 Ngày tính từ hôm khởi động (Ngày 1); co giãn theo hạn nộp thật nhưng giữ thứ tự các mốc.
 Mỗi mốc đạt thì A mở PR `develop → main` và gắn tag `M0` … `M5` (xem `CONTRIBUTING.md`).
-Điền tên thật vào A/B/C.
+A = Vương Ngọc Hiệp, B = Lê Xuân Dũng, C = Nguyễn Hải Đăng.
 
 ## Vai trò
 
-| | A – Tích hợp & Academic | B – XSD, Schematron & kiểm thử | C – XSLT, Finance & ký số |
+| | A (Vương Ngọc Hiệp) – Tích hợp & Academic | B (Lê Xuân Dũng) – XSD, Schematron & kiểm thử | C (Nguyễn Hải Đăng) – XSLT, Finance & ký số |
 |---|---|---|---|
 | Viết | `academic_app/`, `pipeline/integrate.py`, `parse_safe()`, `normalize()`, `requirements.txt`, CI, README | `contracts/*.xsd`, `rules/*.sch`, `check_xsd()`, `check_rules()`, `tests/make_samples.py`, `test_samples.py`, `test_evolution.py`, `experiments/academic.dtd`, `experiments/e7/` | `xslt/*.xsl`, `finance_app/`, `tariff.xml`, `load_rates()`, `academic_to_finance()`, `finance_accept()`, `pipeline/signing.py`, `test_services.py` |
 | Thí nghiệm | E6, E7a, Finance tắt | E3, E5, E7b, E7c (chủ trì E7) | E1, E2, E4 |

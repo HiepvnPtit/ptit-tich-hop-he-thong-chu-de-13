@@ -30,7 +30,7 @@ nhánh việc (a/..., b/..., c/...) ──PR──► develop ──PR (cuối m
 |---|---|---|
 | `main` | Bản ổn định, đã qua mốc M0–M5; bản nộp bài | **Chỉ qua PR từ `develop`**, cuối mỗi mốc, cả 3 người đồng ý |
 | `develop` | Nơi gộp việc hằng ngày; nhánh mặc định của repo | **Mọi thành viên**, qua PR từ nhánh việc |
-| `a/...`, `b/...`, `c/...` | Một nhánh cho mỗi issue | Người làm issue đó |
+| `a/...`, `b/...`, `c/...` | Một nhánh cho mỗi issue; chữ đầu là người làm (xem bảng thành viên ở mục 4) | Người làm issue đó |
 
 **Làm một việc:**
 
@@ -67,7 +67,7 @@ Vào **Settings** của repo:
 2. **General → Default branch** → chọn `develop`.
 3. **General → Pull Requests** → bật *Allow squash merging* và *Allow merge commits*, tắt
    *Allow rebase merging*; bật *Automatically delete head branches* (nhánh việc tự xóa sau khi gộp).
-4. Sửa `.github/CODEOWNERS`: bỏ `#` và điền tên GitHub thật của A, B, C.
+4. `.github/CODEOWNERS` đã điền tên GitHub của A, B, C (xem bảng ở mục 4).
 
 ## 3. Quy tắc của nhóm
 
@@ -83,6 +83,12 @@ Vào **Settings** của repo:
   Khi nộp: `git add -f output/run_report.csv output/experiments.md`.
 
 ## 4. Ai phụ trách thư mục nào
+
+| Ký hiệu | Thành viên | GitHub | Tiền tố nhánh |
+|---|---|---|---|
+| A | Vương Ngọc Hiệp | `HiepvnPtit` | `a/...` |
+| B | Lê Xuân Dũng | `DungLe0102` | `b/...` |
+| C | Nguyễn Hải Đăng | `Equinoxic` | `c/...` |
 
 | Người | Phụ trách |
 |---|---|
