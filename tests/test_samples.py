@@ -73,7 +73,6 @@ def test_sample_contract(case):
     assert sum(int(node.text) for node in tree.findall(".//{*}credits")) == row["totalCredits"]
 
 
-@pytest.mark.skipif(not hasattr(xmlkit, "academic_to_finance"), reason="Chờ hàm academic_to_finance của C và bộ chuẩn hóa của A")
 @pytest.mark.parametrize("case", EXPECTED)
 def test_sample_pipeline(case):
     row = EXPECTED[case]

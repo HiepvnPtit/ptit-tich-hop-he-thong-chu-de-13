@@ -1,8 +1,8 @@
 # Chủ đề 13 – Tích hợp Academic và Finance bằng XML, XSD, XSLT
 
 Repo của nhóm 3 người. Đã có: hợp đồng XSD, Schematron, bộ 30 mẫu, kiểm thử (B); parse an toàn,
-nhận diện phiên bản, đường ống `pipeline.integrate`, Academic API, E7a (A). Đang chờ: XSLT,
-`academic_to_finance()`, Finance API, ký số (C). Lệnh chạy đầy đủ ở mục [Chạy](#chạy) cuối trang.
+nhận diện phiên bản, đường ống `pipeline.integrate`, Academic API, E7a (A); XSLT,
+`academic_to_finance()`, Finance API và ký số (C). Lệnh chạy đầy đủ ở mục [Chạy](#chạy) cuối trang.
 
 ### Chạy phần B
 
@@ -16,7 +16,7 @@ python -m experiments.run_experiments
 python -m experiments.e6_local
 ```
 
-Kết quả thí nghiệm ở `output/experiments.md`. Các ca cần pipeline được pytest liệt kê riêng. Xem [báo cáo có ảnh](docs/bao-cao/B-hop-dong-kiem-thu.docx), [slide của B](slides/B-hop-dong-kiem-thu.pptx) và [ghi chú luyện demo](docs/notes/B-xsd.md).
+Kết quả thí nghiệm ở `output/experiments.md`. Xem lần chạy 32 ca pipeline và C14N trong [báo cáo nghiệm thu](docs/bao-cao/README.md), cùng [bản Word của B](docs/bao-cao/B-hop-dong-kiem-thu.docx), [slide của B](slides/B-hop-dong-kiem-thu.pptx) và [ghi chú luyện demo](docs/notes/B-xsd.md).
 
 ## Bắt đầu từ đây
 

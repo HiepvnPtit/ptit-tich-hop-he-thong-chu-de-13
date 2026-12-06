@@ -1,0 +1,12 @@
+PS C:\Users\Admin\Desktop\test\ptit-tich-hop-he-thong-chu-de-13> python -m pytest tests/test_samples.py::test_sample_pipeline[X5] -vv --color=no
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\Desktop\test\ptit-tich-hop-he-thong-chu-de-13\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\Desktop\test\ptit-tich-hop-he-thong-chu-de-13
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_samples.py::test_sample_pipeline[X5] PASSED                   [100%]
+
+============================== 1 passed in 0.11s ==============================

@@ -14,7 +14,6 @@ from tests.make_samples import ROOT, registration
 
 SAMPLES = ROOT / "samples"
 EXPECTED = json.loads((SAMPLES / "expected.json").read_text(encoding="utf-8"))
-HAS_V3_XSLT = (ROOT / xmlkit.V3_TO_V2_XSL).exists()
 
 
 def sample(case):
@@ -68,14 +67,13 @@ def test_v3_layout_errors_stop_at_xsd_before_normalize():
     assert caught.value.stage == "XSD"
 
 
-@pytest.mark.skipif(HAS_V3_XSLT, reason="đã có XSLT chuẩn hóa của C")
-def test_missing_v3_xslt_is_reported_as_normalize():
+def test_missing_v3_xslt_is_reported_as_normalize(tmp_path, monkeypatch):
+    monkeypatch.setattr(xmlkit, "V3_TO_V2_XSL", tmp_path / "missing.xsl")
     with pytest.raises(xmlkit.Rejected) as caught:
         xmlkit.normalize(xmlkit.parse_safe(sample("V8")))
     assert caught.value.stage == "NORMALIZE"
 
 
-@pytest.mark.skipif(not HAS_V3_XSLT, reason="chờ xslt/academic_v3_to_v2.xsl của C")
 def test_v3_is_normalized_to_valid_v21():
     tree = xmlkit.normalize(xmlkit.parse_safe(sample("V8")))
     assert tree.get("schemaVersion") == "2.1"

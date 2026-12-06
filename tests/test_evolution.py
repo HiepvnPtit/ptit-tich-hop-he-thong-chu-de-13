@@ -18,7 +18,6 @@ def test_schema_compatibility(version, old, new, v3):
         assert schema(file).validate(tree) == expected
 
 
-@pytest.mark.skipif(not hasattr(xmlkit, "academic_to_finance"), reason="Chờ pipeline của A/C")
 @pytest.mark.parametrize("version", ["2.0", "3.0"])
 def test_same_invoice_after_evolution(version):
     def invoice(ver):
