@@ -30,19 +30,17 @@ jobs:
       - name: Cài thư viện
         run: pip install -r requirements.txt
 
-      # Bước chính: test lỗi thì CI đỏ.
-      # Test cần phần của C (academic_to_finance, XSLT) đang được pytest bỏ qua (skipped), không tính là lỗi.
+      # Bước chính: test lỗi thì CI đỏ. -rs in lý do của các test bị bỏ qua (skipped).
       - name: Chạy test
         run: python -m pytest -q -rs
 
       # Chạy 30 mẫu qua đường ống, ghi output/run_report.csv. Không gửi sang Finance.
-      # Tạm thời bước này KHÔNG làm CI đỏ ("|| true"), vì khi chưa có phần của C,
-      # 8 mẫu hợp lệ báo NO_XSLT nên lệnh trả mã 1 (lệch kỳ vọng).
-      # Khi run_report.csv toàn "yes" (mốc M2) thì bỏ "|| true" để lệch kỳ vọng là CI đỏ.
+      # Lệnh trả mã 1 khi có mẫu lệch kỳ vọng (cột match = "no"), khi đó CI đỏ.
       - name: Đường ống trên bộ mẫu
-        run: python -m pipeline.integrate files samples --no-send || true
+        run: python -m pipeline.integrate files samples --no-send
 
-      # Ghi output/experiments.md (E3, E5, E7a, E7b–c, Finance tắt). Lỗi thì CI đỏ.
+      # Ghi output/experiments.md (E1–E7 trừ E6, kèm kịch bản Finance tắt). Lỗi thì CI đỏ.
+      # E6 đo thời gian/bộ nhớ trên máy từng người nên chạy riêng: python -m experiments.e6_local
       - name: Thí nghiệm
         run: python -m experiments.run_experiments
 
