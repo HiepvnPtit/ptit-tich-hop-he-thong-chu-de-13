@@ -12,5 +12,6 @@ Bản báo cáo cuối (`.docx` / `.pdf`). Dàn ý và người viết: `docs/hu
 | 30/30 mẫu khớp kỳ vọng. 8 mẫu qua toàn bộ pipeline và 22 mẫu dừng ở tầng dự kiến | [run_report.csv](../../output/run_report.csv) |
 | E3 kiểm tra 5 ràng buộc Schematron, E5 đối chiếu DTD với XSD và E7b–c kiểm tra tương thích schema | [experiments.md](../../output/experiments.md) |
 | Môi trường Windows và lệnh tái lập | [setup-log.md](../setup-log.md) |
+| GitHub Actions CI thành công tại `79be142` | [Ảnh CI](minh-chung-B/04-github-actions-ci.png) |
 
 [Báo cáo Word của B](B-hop-dong-kiem-thu.docx) ghi lại các mốc trước lần nghiệm thu này.

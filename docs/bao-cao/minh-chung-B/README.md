@@ -25,6 +25,7 @@
 - [Báo cáo chạy 30 mẫu](../../../output/run_report.csv) ghi 30/30 dòng có `match=yes`. 8 phiếu hợp lệ qua toàn bộ pipeline. 22 phiếu lỗi bị chặn đúng tầng.
 - [Kết quả thí nghiệm](../../../output/experiments.md) chứa các bảng E3, E5 và E7b–c, cùng kết quả A/C.
 - [Nhật ký cài đặt](../../setup-log.md) ghi môi trường và các lệnh tái lập.
+- CI hoàn tất với trạng thái **Success** trên nhánh `codex/b-minh-chung-32-ca` tại commit `79be142`. [Ảnh Chrome toàn màn hình](04-github-actions-ci.png) · [Lượt GitHub Actions #27](https://github.com/HiepvnPtit/ptit-tich-hop-he-thong-chu-de-13/actions/runs/47671273927).
 
 ### 32 lượt chạy riêng
 
