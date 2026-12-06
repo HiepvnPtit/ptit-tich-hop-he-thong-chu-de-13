@@ -74,3 +74,47 @@ def test_finance_api_signature_requirement(client, monkeypatch):
                            headers={"Content-Type": "application/xml"})
     assert response.status_code == 400
     assert response.json()["stage"] == "SIG"
+
+
+@pytest.fixture
+def signing_keys(tmp_path, monkeypatch):
+    from pipeline import signing
+
+    monkeypatch.setenv("SIGNING_KEYS_DIR", str(tmp_path / "keys"))
+    monkeypatch.setenv("REQUIRE_SIGNATURE", "1")
+    return signing
+
+
+def signed_invoice(signing):
+    return signing.sign(etree.fromstring(invoice_bytes()))
+
+
+def test_finance_api_accepts_valid_signature(client, signing_keys):
+    response = client.post("/invoice-requests", content=etree.tostring(signed_invoice(signing_keys)),
+                           headers={"Content-Type": "application/xml"})
+    assert response.status_code == 201
+
+
+def test_signature_rejects_tampered_document(signing_keys):
+    signed = signed_invoice(signing_keys)
+    signed.find(".//{http://university.example/finance}totalAmount").text = "1"
+    with pytest.raises(xmlkit.Rejected) as caught:
+        xmlkit.finance_accept(etree.tostring(signed))
+    assert caught.value.stage == "SIG"
+
+
+def test_signature_rejects_document_signed_with_another_key(signing_keys, tmp_path, monkeypatch):
+    monkeypatch.setenv("SIGNING_KEYS_DIR", str(tmp_path / "attacker"))
+    forged = signing_keys.sign(etree.fromstring(invoice_bytes()))
+    monkeypatch.setenv("SIGNING_KEYS_DIR", str(tmp_path / "keys"))
+    signing_keys.ensure_demo_keys()  # Finance tin đúng chứng chỉ của Academic, không phải của kẻ gian
+    with pytest.raises(xmlkit.Rejected) as caught:
+        xmlkit.finance_accept(etree.tostring(forged))
+    assert caught.value.stage == "SIG"
+
+
+def test_sign_does_not_modify_caller_tree(signing_keys):
+    original = etree.fromstring(invoice_bytes())
+    before = etree.tostring(original)
+    signing_keys.sign(original)
+    assert etree.tostring(original) == before

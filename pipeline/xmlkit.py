@@ -85,26 +85,34 @@ def load_rates(semester):
         raise Rejected("APP", [f"không đọc được biểu phí: {exc}"]) from exc
 
 
-def academic_to_finance(data):
-    """Academic bytes -> Finance element đã qua OUT_XSD và OUT_RULES."""
-    academic = validate_academic(data)
-    semester = academic.get("semester")
-    rates = load_rates(semester)
+def transform_and_check(academic, xslt):
+    """Cây Academic v2 đã kiểm tra -> Finance element đã qua OUT_XSD và OUT_RULES.
+
+    Tách riêng để E2 chạy được cùng các bước này với một bản XSLT bị cài lỗi.
+    """
+    rates = load_rates(academic.get("semester"))
     try:
-        result = _load_c_xslt("xslt/academic_to_finance.xsl")(
-            academic, theoryRate=str(rates["THEORY"]), labRate=str(rates["LAB"]))
+        result = xslt(academic, theoryRate=str(rates["THEORY"]), labRate=str(rates["LAB"]))
     except etree.XSLTApplyError as exc:
         raise Rejected("OUT_XSD", [str(exc)]) from exc
     invoice = result.getroot()
+    if invoice is None:
+        raise Rejected("OUT_XSD", ["XSLT không sinh ra tài liệu"])
     try:
         check_xsd(invoice, load_schema("contracts/finance.xsd"))
     except Rejected as exc:
         raise Rejected("OUT_XSD", exc.errors) from exc
     try:
-        check_rules(invoice, isoschematron.Schematron(etree.parse(str(ROOT / "rules/finance.sch"))))
+        check_rules(invoice, load_rules("rules/finance.sch"))
     except Rejected as exc:
         raise Rejected("OUT_RULES", exc.errors) from exc
     return invoice
+
+
+def academic_to_finance(data):
+    """Academic bytes -> Finance element đã qua OUT_XSD và OUT_RULES."""
+    academic = validate_academic(data)
+    return transform_and_check(academic, _load_c_xslt("xslt/academic_to_finance.xsl"))
 
 
 def finance_accept(data):
@@ -130,7 +138,7 @@ def finance_accept(data):
     except Rejected as exc:
         raise Rejected("XSD", exc.errors) from exc
     try:
-        check_rules(root, isoschematron.Schematron(etree.parse(str(ROOT / "rules/finance.sch"))))
+        check_rules(root, load_rules("rules/finance.sch"))
     except Rejected as exc:
         raise Rejected("RULES", exc.errors) from exc
 
