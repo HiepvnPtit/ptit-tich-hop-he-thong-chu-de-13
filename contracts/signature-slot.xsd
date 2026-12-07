@@ -1,0 +1,4 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.w3.org/2000/09/xmldsig#">
+  <!-- Chỉ dành vị trí cho chữ ký. Tầng SIG kiểm tra nội dung và chứng chỉ. -->
+  <xs:element name="Signature" type="xs:anyType"/>
+</xs:schema>

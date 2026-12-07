@@ -1,0 +1,60 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://university.example/common" targetNamespace="http://university.example/common">
+  <xs:simpleType name="StudentId">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="SV[0-9]{8}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CourseCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2,4}[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Semester">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="20[0-9]{2}-[123]"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Email">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"/>
+      <xs:maxLength value="120"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NonEmptyText">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="150"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CourseName">
+    <xs:restriction base="cm:NonEmptyText">
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Credits">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:maxInclusive value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MoneyVND">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:maxInclusive value="999999999"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CourseKind">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="THEORY"/>
+      <xs:enumeration value="LAB"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Phone">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="0[0-9]{9}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RegistrationId">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="REG-[0-9]{4}-[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

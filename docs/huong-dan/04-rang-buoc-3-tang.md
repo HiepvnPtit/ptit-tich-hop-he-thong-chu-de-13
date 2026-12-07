@@ -17,6 +17,7 @@ và người phụ trách giải thích được **vì sao** nó thuộc tầng 
 | Họ tên không rỗng kể cả toàn khoảng trắng | `xs:token` + `minLength` (vì sao không dùng `xs:string`?) | X8 |
 | Thời điểm nộp đúng định dạng | `xs:dateTime` | X9 |
 | v3 có đủ familyName và givenName | `sequence` trong academic-v3.xsd | X10 |
+| Tên môn dài tối đa 100 ký tự | `maxLength` trên CourseName | X13 |
 | Số điện thoại đúng mẫu | `pattern` | X11 |
 | Mã SV, mã môn, mã phiếu, học kỳ, email | `pattern` trong common.xsd | – |
 
@@ -27,6 +28,7 @@ và người phụ trách giải thích được **vì sao** nó thuộc tầng 
 | BR-01 | Tổng tín chỉ một phiếu ≤ 24 | |
 | BR-02 | Môn LAB bắt buộc có `coreq`; môn THEORY không được có | |
 | BR-03 | `coreq` phải trỏ tới môn loại THEORY | (keyref đã kiểm tra môn tồn tại – còn thiếu gì?) |
+| BR-05 | Mỗi phiếu có tối đa 2 môn LAB | Đếm course theo giá trị @kind; R5 có 3 môn LAB. |
 | BR-04 | Năm của `submittedAt` trùng năm của học kỳ | |
 | FR-01 | Mỗi dòng: amount = credits × unitPrice | |
 | FR-02 | `lineNo` liên tục từ 1 | |

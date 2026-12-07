@@ -1,0 +1,55 @@
+name: CI
+
+# Khi nào chạy:
+#   - push lên bất kỳ nhánh nào (kể cả nhánh việc a/..., b/..., c/...);
+#   - mở hoặc cập nhật pull request vào develop hoặc main.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [develop, main]
+
+# Cùng một nhánh/PR chỉ giữ lần chạy mới nhất: push tiếp thì lần chạy cũ đang dở bị hủy.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"  # in tiếng Việt ra log không lỗi mã hóa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip  # tái dùng gói đã tải theo nội dung requirements.txt
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      # Bước chính: test lỗi thì CI đỏ. -rs in lý do của các test bị bỏ qua (skipped).
+      - name: Chạy test
+        run: python -m pytest -q -rs
+
+      # Chạy 30 mẫu qua đường ống, ghi output/run_report.csv. Không gửi sang Finance.
+      # Lệnh trả mã 1 khi có mẫu lệch kỳ vọng (cột match = "no"), khi đó CI đỏ.
+      - name: Đường ống trên bộ mẫu
+        run: python -m pipeline.integrate files samples --no-send
+
+      # Ghi output/experiments.md (E1–E7 trừ E6, kèm kịch bản Finance tắt). Lỗi thì CI đỏ.
+      # E6 đo thời gian/bộ nhớ trên máy từng người nên chạy riêng: python -m experiments.e6_local
+      - name: Thí nghiệm
+        run: python -m experiments.run_experiments
+
+      # Tải output/ lên trang của lần chạy (mục Artifacts) làm minh chứng cho báo cáo.
+      # always(): vẫn tải lên khi bước trước lỗi, để xem được chỗ hỏng.
+      - name: Lưu output/
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: output
+          path: output/
+          if-no-files-found: ignore

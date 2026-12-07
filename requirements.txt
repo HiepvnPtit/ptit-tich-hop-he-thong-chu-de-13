@@ -1,0 +1,19 @@
+# Cài: pip install -r requirements.txt   (Python 3.10 trở lên)
+
+# XML: parse an toàn, XSD, Schematron, XSLT 1.0                – cả nhóm
+lxml>=5.2
+
+# Academic API, Finance API                                    – A, C
+fastapi>=0.110
+uvicorn>=0.29
+requests>=2.31
+
+# Ký số XML (ngày 15–16)                                        – C
+signxml>=4.0
+
+# Kiểm thử; httpx cần cho TestClient của FastAPI                – B
+pytest>=8.0
+httpx>=0.27
+
+# Đo bộ nhớ trong thí nghiệm                                    – cả nhóm
+psutil>=5.9

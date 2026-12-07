@@ -1,0 +1,14 @@
+<!ELEMENT registration (student,courses)>
+<!ATTLIST registration xmlns CDATA #IMPLIED schemaVersion (2.0|2.1) #REQUIRED registrationId ID #REQUIRED semester CDATA #REQUIRED submittedAt CDATA #REQUIRED>
+<!ELEMENT student (studentId,fullName,email,phone?)>
+<!ELEMENT studentId (#PCDATA)>
+<!ELEMENT fullName (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+<!-- Một môn bắt buộc, theo sau là tối đa chín môn tùy chọn lồng nhau. -->
+<!ELEMENT courses (course,(course,(course,(course,(course,(course,(course,(course,(course,course?)?)?)?)?)?)?)?)?)>
+<!ELEMENT course (courseCode,courseName,credits)>
+<!ATTLIST course kind (THEORY|LAB) #REQUIRED coreq CDATA #IMPLIED>
+<!ELEMENT courseCode (#PCDATA)>
+<!ELEMENT courseName (#PCDATA)>
+<!ELEMENT credits (#PCDATA)>

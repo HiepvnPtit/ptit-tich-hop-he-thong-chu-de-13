@@ -8,7 +8,7 @@ thẳng vào báo cáo. Trước khi chạy, ghi **dự đoán** của mình; sa
 |---|---|---|---|---|
 | **E1** | Bỏ bước validate thì sao? | Đưa thẳng X4, R1, X2 vào XSLT không qua XSD/Schematron, rồi kiểm tra đầu ra và gửi Finance | Tổng tiền sinh ra; đầu ra có qua finance.xsd/finance.sch không; Finance có nhận không | C |
 | **E2** | XSLT có lỗi thì tầng nào bắt? | Cài 4 lỗi vào bản sao XSLT: gõ sai tên thẻ; quên namespace mặc định Finance; nhầm đơn giá LAB chỉ ở dòng chi tiết; nhầm đơn giá LAB ở mọi chỗ | XSLT có báo lỗi không; pipeline chặn ở tầng nào; Finance chặn ở tầng nào | C |
-| **E3** | Hợp lệ theo XSD có nghĩa là đúng không? | Chạy R1–R4 qua academic.xsd rồi academic.sch | Kết quả từng tầng, thông báo Schematron | B |
+| **E3** | Hợp lệ theo XSD có nghĩa là đúng không? | Chạy R1–R5 qua academic.xsd rồi academic.sch | Kết quả từng tầng, thông báo Schematron | B |
 | **E4** | Sửa dữ liệu trên đường truyền thì tầng nào phát hiện? | Lấy hóa đơn V2; (a) chỉ sửa totalAmount; (b) sửa nhất quán 3 TC → 1 TC và mọi con số liên quan; mỗi ca thử khi Finance không/có yêu cầu chữ ký | Tầng chặn trong 6 ô | C |
 | **E5** | DTD thua XSD ở đâu? | Viết `experiments/academic.dtd` tốt nhất có thể, chạy X1–X9 qua DTD và XSD | Bảng chặn/lọt theo loại ràng buộc | B |
 | **E6** | DOM hay đọc theo luồng? | Sinh tệp lô ~20.000 phiếu; đọc bằng `etree.parse` và bằng `iterparse` + `clear()` | Thời gian, bộ nhớ đỉnh trên máy mình | A |

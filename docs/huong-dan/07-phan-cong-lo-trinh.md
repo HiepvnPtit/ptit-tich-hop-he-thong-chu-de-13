@@ -2,11 +2,11 @@
 
 Ngày tính từ hôm khởi động (Ngày 1); co giãn theo hạn nộp thật nhưng giữ thứ tự các mốc.
 Mỗi mốc đạt thì A mở PR `develop → main` và gắn tag `M0` … `M5` (xem `CONTRIBUTING.md`).
-Điền tên thật vào A/B/C.
+A = Vương Ngọc Hiệp, B = Lê Xuân Dũng, C = Nguyễn Hải Đăng.
 
 ## Vai trò
 
-| | A – Tích hợp & Academic | B – XSD, Schematron & kiểm thử | C – XSLT, Finance & ký số |
+| | A (Vương Ngọc Hiệp) – Tích hợp & Academic | B (Lê Xuân Dũng) – XSD, Schematron & kiểm thử | C (Nguyễn Hải Đăng) – XSLT, Finance & ký số |
 |---|---|---|---|
 | Viết | `academic_app/`, `pipeline/integrate.py`, `parse_safe()`, `normalize()`, `requirements.txt`, CI, README | `contracts/*.xsd`, `rules/*.sch`, `check_xsd()`, `check_rules()`, `tests/make_samples.py`, `test_samples.py`, `test_evolution.py`, `experiments/academic.dtd`, `experiments/e7/` | `xslt/*.xsl`, `finance_app/`, `tariff.xml`, `load_rates()`, `academic_to_finance()`, `finance_accept()`, `pipeline/signing.py`, `test_services.py` |
 | Thí nghiệm | E6, E7a, Finance tắt | E3, E5, E7b, E7c (chủ trì E7) | E1, E2, E4 |
@@ -37,8 +37,8 @@ Trong suốt quá trình, mỗi người ghi dần vào `docs/notes/<mình>.md` 
 
 ### Ngày 6–8 · đủ tầng kiểm tra, đủ mẫu → M2
 
-- **B:** `academic.sch` (BR-01…04), `finance.sch` (FR-01…05), `check_xsd()`, `check_rules()`;
-  `make_samples.py` sinh V1–V6, W1, A1, X1–X9, R1–R4 (chưa cần phần phiên bản); `test_samples.py`.
+- **B:** `academic.sch` (BR-01…05), `finance.sch` (FR-01…05), `check_xsd()`, `check_rules()`;
+  `make_samples.py` sinh V1–V6, W1, A1, X1–X9, X13, R1–R5 (chưa cần phần phiên bản); `test_samples.py`.
 - **C:** `load_rates()`, ghép `academic_to_finance()` có OUT_XSD, OUT_RULES.
 - **A:** `run_report.csv`, đối chiếu `expected.json`.
 - **M2:** `test_samples` xanh; `run_report.csv` toàn PASS.

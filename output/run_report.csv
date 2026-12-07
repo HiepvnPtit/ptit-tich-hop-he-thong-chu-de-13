@@ -1,0 +1,31 @@
+﻿case,expected_stage,actual_stage,match,detail
+A1,PARSE,PARSE,yes,tài liệu có DOCTYPE; hợp đồng không cho phép DTD/thực thể
+W1,PARSE,PARSE,yes,dòng 1: Premature end of data in tag registration line 1
+R1,RULES,RULES,yes,[BR-01] Tổng tín chỉ của phiếu vượt 24.
+R2,RULES,RULES,yes,"[BR-02] LAB cần coreq, THEORY phải bỏ coreq."
+R3,RULES,RULES,yes,[BR-03] Môn đi kèm phải thuộc loại THEORY.
+R4,RULES,RULES,yes,[BR-04] Năm nộp khác năm học kỳ.
+R5,RULES,RULES,yes,[BR-05] Mỗi phiếu được đăng ký tối đa 2 môn LAB.
+V1,PASS,PASS,yes,đã ghi V1.xml; không gửi (--no-send)
+V2,PASS,PASS,yes,đã ghi V2.xml; không gửi (--no-send)
+V3,PASS,PASS,yes,đã ghi V3.xml; không gửi (--no-send)
+V4,PASS,PASS,yes,đã ghi V4.xml; không gửi (--no-send)
+V5,PASS,PASS,yes,đã ghi V5.xml; không gửi (--no-send)
+V6,PASS,PASS,yes,đã ghi V6.xml; không gửi (--no-send)
+V7,PASS,PASS,yes,đã ghi V7.xml; không gửi (--no-send)
+V8,PASS,PASS,yes,đã ghi V8.xml; không gửi (--no-send)
+N1,VERSION,VERSION,yes,không hỗ trợ namespace http://university.example/academic với schemaVersion=9.0
+N2,VERSION,VERSION,yes,không hỗ trợ namespace http://university.example/academic/v4 với schemaVersion=2.0
+X1,VERSION,VERSION,yes,không hỗ trợ namespace (không có namespace) với schemaVersion=2.0
+X10,XSD,XSD,yes,dòng 6: Element '{http://university.example/academic/v3}email': This element is not expected. Expected is ( {http://university.example/academic/v3}givenName ).
+X11,XSD,XSD,yes,dòng 7: Element '{http://university.example/academic}phone': [facet 'pattern'] The value '+84912345678' is not accepted by the pattern '0[0-9]{9}'.
+X12,XSD,XSD,yes,dòng 5: Element '{http://university.example/academic/v3}fullName': This element is not expected. Expected is ( {http://university.example/academic/v3}familyName ).
+X13,XSD,XSD,yes,dòng 11: Element '{http://university.example/academic}courseName': [facet 'maxLength'] The value has a length of '101'; this exceeds the allowed maximum length of '100'.
+X2,XSD,XSD,yes,dòng 12: Element '{http://university.example/academic}credits': [facet 'maxInclusive'] The value '7' is greater than the maximum value allowed ('6').
+X3,XSD,XSD,yes,"dòng 9: Element '{http://university.example/academic}course', attribute 'kind': [facet 'enumeration'] The value 'PRACTICE' is not an element of the set {'THEORY', 'LAB'}."
+X4,XSD,XSD,yes,dòng 14: Element '{http://university.example/academic}course': Duplicate key-sequence ['IS301'] in key identity-constraint '{http://university.example/academic}courseKey'.
+X5,XSD,XSD,yes,dòng 14: Element '{http://university.example/academic}course': No match found for key-sequence ['IS999'] of keyref '{http://university.example/academic}corequisite'.
+X6,XSD,XSD,yes,dòng 3: Element '{http://university.example/academic}student': Missing child element(s). Expected is ( {http://university.example/academic}email ).
+X7,XSD,XSD,yes,dòng 59: Element '{http://university.example/academic}course': This element is not expected.
+X8,XSD,XSD,yes,dòng 5: Element '{http://university.example/academic}fullName': [facet 'minLength'] The value has a length of '0'; this underruns the allowed minimum length of '1'.
+X9,XSD,XSD,yes,"dòng 2: Element '{http://university.example/academic}registration', attribute 'submittedAt': '15/08/2026 09:30' is not a valid value of the atomic type 'xs:dateTime'."

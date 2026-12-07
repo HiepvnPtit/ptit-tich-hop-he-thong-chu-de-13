@@ -33,7 +33,7 @@ issue "[C] xslt/academic_to_finance.xsl" "C" "${H}03 (Bảng ánh xạ). Xong kh
 
 echo "Ngày 6–8 → M2"
 issue "[B] rules/academic.sch, rules/finance.sch; check_xsd(), check_rules()" "B" "${H}04-rang-buoc-3-tang.md. Mỗi assert có id = mã quy tắc."
-issue "[B] tests/make_samples.py (V1–V6, W1, A1, X1–X9, R1–R4) + test_samples.py" "B" "${H}05-bo-mau.md. Tổng tiền kỳ vọng tính tay."
+issue "[B] tests/make_samples.py (V1–V6, W1, A1, X1–X9, X13, R1–R5) + test_samples.py" "B" "${H}05-bo-mau.md. Tổng tiền kỳ vọng tính tay."
 issue "[C] load_rates(), academic_to_finance() có OUT_XSD, OUT_RULES" "C" "${H}02-kien-truc.md."
 issue "[A] integrate.py: run_report.csv đối chiếu expected.json" "A" "Xong khi (M2): run_report.csv toàn PASS."
 

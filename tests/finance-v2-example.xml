@@ -1,0 +1,14 @@
+<invoiceRequest xmlns="http://university.example/finance" schemaVersion="1.0" requestId="INV-REG-2026-0002" currency="VND">
+  <payer><payerId>SV20260001</payerId><payerName>Nguyễn Minh An</payerName><contactEmail>an+ptit@example.org</contactEmail></payer>
+  <billingPeriod>2026-1</billingPeriod>
+  <issueDate>2026-08-15</issueDate>
+  <lineItems>
+    <line lineNo="1" itemCode="IS301" kind="THEORY" credits="3" unitPrice="600000" amount="1800000"><description>Học phần 1</description></line>
+    <line lineNo="2" itemCode="IS302" kind="LAB" credits="1" unitPrice="750000" amount="750000"><description>Học phần 2</description></line>
+  </lineItems>
+  <summary>
+    <subtotal kind="THEORY" credits="3" amount="1800000"/>
+    <subtotal kind="LAB" credits="1" amount="750000"/>
+    <totalCredits>4</totalCredits><totalAmount>2550000</totalAmount>
+  </summary>
+</invoiceRequest>
