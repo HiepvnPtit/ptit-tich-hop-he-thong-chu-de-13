@@ -32,7 +32,10 @@ def create_app(db_path=None):
         create_db(db_path)
     app = FastAPI(title="Academic")
 
-    @app.get("/registrations/{registration_id}/xml")
+    @app.get("/registrations/{registration_id}/xml", response_class=Response, responses={
+        200: {"description": "XML phiếu đăng ký", "content": {"application/xml": {"schema": {"type": "string"}}}},
+        404: {"description": "Không có phiếu"},
+        500: {"description": "XML tự sinh sai hợp đồng"}})
     def registration_xml(registration_id: str,
                          version: Literal["2.0", "2.1", "3.0"] = Query("2.1")):
         with repository.connect(db_path) as conn:

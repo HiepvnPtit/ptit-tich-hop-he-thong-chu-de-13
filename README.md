@@ -73,8 +73,8 @@ python -m experiments.run_experiments                   # thí nghiệm -> outpu
 
 # Hai dịch vụ thật (mỗi lệnh một cửa sổ)
 python -m academic_app.create_db                        # tạo academic_app/academic.db
-python -m academic_app.app                              # Academic, cổng 5001
-#   Finance (cổng 5002): theo finance_app/README.md
+python -m academic_app.app                              # Academic, cổng 5001, Swagger /docs
+python -m finance_app.app                               # Finance, cổng 5002, tự tạo finance.db
 python -m pipeline.integrate api REG-2026-0001 REG-2026-0002 REG-2026-0003 REG-2026-0004
 python -m pipeline.integrate api REG-2026-0001 --version 3.0
 ```

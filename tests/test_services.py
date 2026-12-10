@@ -118,3 +118,27 @@ def test_sign_does_not_modify_caller_tree(signing_keys):
     before = etree.tostring(original)
     signing_keys.sign(original)
     assert etree.tostring(original) == before
+
+
+def test_openapi_describes_xml_body_so_swagger_can_post(client):
+    spec = client.get("/openapi.json").json()
+    post = spec["paths"]["/invoice-requests"]["post"]
+    xml_body = post["requestBody"]["content"]["application/xml"]
+    assert "INV-REG-2026-0001" in xml_body["example"]
+    assert {"200", "201", "400", "409"} <= set(post["responses"])
+    get = spec["paths"]["/invoices/{invoice_id}"]["get"]
+    assert "application/xml" in get["responses"]["200"]["content"]
+
+
+def test_swagger_example_invoice_is_accepted(client):
+    example = client.get("/openapi.json").json()["paths"]["/invoice-requests"]["post"][
+        "requestBody"]["content"]["application/xml"]["example"]
+    response = client.post("/invoice-requests", content=example.encode("utf-8"),
+                           headers={"Content-Type": "application/xml"})
+    assert response.status_code == 201
+
+
+def test_rejection_is_logged_with_stage_and_reason(client, caplog):
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        client.post("/invoice-requests", content=b"<invoiceRequest>", headers={"Content-Type": "application/xml"})
+    assert "Finance chặn ở tầng PARSE" in caplog.text
